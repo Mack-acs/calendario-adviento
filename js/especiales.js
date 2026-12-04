@@ -186,52 +186,6 @@ RENDERERS.sobres = function (cont, datos) {
   return () => clearTimeout(espera);
 };
 
-// ---------- 9. Atrapa estrellas: se mueven, y las nubes quitan puntos ----------
-RENDERERS.estrellas = function (cont, datos) {
-  const cielo = el("div", "cielo caceria");
-  const marcador = el("p", "marcador");
-  const salida = el("p", "revelado", datos.intro);
-  const empezar = crearBoton("Empezar", "btn");
-  let puntos = 0, reloj = null;
-
-  const pintar = () => (marcador.textContent = "★ " + puntos + " / " + datos.meta);
-
-  function lanzar() {
-    const nube = Math.random() < 0.3;
-    const b = crearBoton(nube ? "☁" : "★", nube ? "volador nube-gris" : "volador");
-    b.setAttribute("aria-label", nube ? "Nube" : "Estrella");
-    const dur = Math.max(1.7, 3.2 - puntos * 0.12);
-    b.style.cssText = `top:${azar(4, 80)}%;animation-duration:${dur}s;animation-name:${Math.random() < 0.5 ? "cruzar-der" : "cruzar-izq"};--sube:${azar(-70, 70)}px`;
-    b.addEventListener("animationend", () => b.remove());
-    b.addEventListener("pointerdown", () => {
-      if (b.disabled) return;
-      b.disabled = true;
-      b.remove();
-      puntos = Math.max(0, puntos + (nube ? -2 : 1));
-      pintar();
-      if (nube) return mostrarTexto(salida, "¡Una nube! Pierdes dos estrellas.");
-      if (puntos % 3 === 0) mostrarTexto(salida, datos.mensajes[(puntos / 3 - 1) % datos.mensajes.length]);
-      if (puntos >= datos.meta) {
-        clearInterval(reloj);
-        cielo.innerHTML = '<span class="gran-estrella">★</span>';
-        mostrarTexto(salida, datos.final);
-      }
-    });
-    cielo.appendChild(b);
-  }
-
-  empezar.addEventListener("click", () => {
-    empezar.remove();
-    mostrarTexto(salida, "Atrapa las estrellas y esquiva las nubes.");
-    lanzar();
-    reloj = setInterval(lanzar, 600);
-  });
-
-  pintar();
-  cont.append(marcador, cielo, empezar, salida);
-  return () => clearInterval(reloj);
-};
-
 // ---------- 10. Memorama con dibujos ----------
 const marco = (d) => `<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;
 const ICONOS = {

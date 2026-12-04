@@ -91,10 +91,13 @@ const CONTENIDO = {
     ] } },
 
   9: { titulo: "Atrapa estrellas", tipo: "estrellas", datos: {
-    intro: "Junta 15 estrellas. Cada vez van más rápido, y cuidado con las nubes.",
-    meta: 15,
-    mensajes: ["Una por tu risa.", "Otra por tu paciencia.", "Otra por tus ideas.", "Otra por tu forma de querer.", "Y la última para que nunca te falte luz."],
-    final: "¡Lo lograste! Juntaste un cielo entero, y aun así tú brillas más." } },
+    intro: "Junta 15 estrellas. Cada una trae algo para ti. Cuidado con las nubes.",
+    mensajes: [
+      "Una por tu risa.", "Otra por tu paciencia.", "Una por tus ideas.", "Otra por tu forma de querer.", "Una por tu ternura.",
+      "Otra por tu valentía.", "Una por tus ocurrencias.", "Otra por tu manera de escuchar.", "Una por tu estilo.", "Otra por tus sueños.",
+      "Una por los días en que no te rendiste.", "Otra por hacerme reír.", "Una por tu corazón bonito.", "Otra por ser tan tú.", "Y la última para que nunca te falte luz."
+    ],
+    final: "¡Juntaste un cielo entero! Y aun así tú brillas más." } },
 
   10: { titulo: "Memorama de nosotras", tipo: "memorama", datos: {
     intro: "Encuentra las parejas.",
@@ -124,18 +127,17 @@ const CONTENIDO = {
     ],
     final: "Esa estrella eres tú, Mey. Y mi cielo es más bonito desde que estás en él." } },
 
-  12: { titulo: "Certificado oficial", tipo: "ficha", datos: {
-    lineas: [
-      "Se otorga a: la mejor amiga del mundo",
-      "Por: ser como eres y no cambiar nunca",
-      "Válido: de por vida y a cualquier distancia",
-      "Folio: 0001-2026"
-    ],
-    pie: "Firmado y sellado con mucho cariño." } },
+  12: { titulo: "Certificado oficial", tipo: "certificado", datos: {
+    titulo: "A la mejor amiga del mundo",
+    nombre: "Mey",
+    texto: "Por ser como eres, por quedarte y por hacer más bonitos los días. Válido de por vida y a cualquier distancia.",
+    firma: "Zaira",
+    folio: "0001-2026" } },
 
   13: { titulo: "Cielo de deseos", tipo: "deseos", datos: {
     intro: "Cada farolito lleva un deseo para ti.",
-    deseos: ["Que duermas tranquila.", "Que encuentres un libro que te encante.", "Que te salga bien eso que te preocupa.", "Que te rías hasta que te duela la panza.", "Que siempre sepas cuánto te quiero."] } },
+    deseos: ["Que duermas tranquila.", "Que encuentres un libro que te encante.", "Que te salga bien eso que te preocupa.", "Que te rías hasta que te duela la panza.", "Que te traten con el cariño que mereces.", "Que nunca dudes de lo que vales.", "Que se te cumpla un sueño bonito.", "Que siempre sepas cuánto te quiero."],
+    final: "Todos van por ti." } },
 
   14: { titulo: "La foto juntas", tipo: "foto", datos: {
     src: "img/foto-juntas.jpg",
@@ -155,23 +157,21 @@ const CONTENIDO = {
     boton: "Mandar un abrazo",
     final: "Abrazo entregado. Puedes pedir otro cuando quieras." } },
 
-  17: { titulo: "Galleta de la fortuna", tipo: "tarjetas", datos: {
-    aleatorio: true,
-    boton: "Abrir la galleta",
-    intro: "Rompe la galleta para leer tu fortuna.",
-    items: [
+  17: { titulo: "Galletas de la fortuna", tipo: "galletas", datos: {
+    intro: "Elige una galleta y rómpela.",
+    fortunas: [
       "Pronto recibirás un mensaje que te hará sonreír.",
-      "Alguien muy lejos está pensando en ti ahora mismo.",
-      "Este año vas a lograr algo que hoy te parece imposible.",
-      "Una amiga te va a mandar un meme a la hora menos pensada.",
-      "Tu brillo no se apaga, aunque haya días nublados.",
-      "En el futuro hay un abrazo esperándote."
-    ] } },
+      "Alguien lejos está pensando en ti ahora mismo.",
+      "Vas a lograr algo que hoy te parece imposible.",
+      "Un día muy bonito viene en camino.",
+      "En tu futuro hay un abrazo esperándote."
+    ],
+    final: "Ya no quedan galletas. Que todas se cumplan." } },
 
   18: { titulo: "Sopa de letras", tipo: "sopa", datos: {
-    intro: "Toca la primera y la última letra de cada palabra.",
+    intro: "Toca las letras una por una, o desliza el dedo.",
     palabras: ["MEY", "LUNA", "ESTRELLA", "PEONIA", "LLUVIA", "LIBRO"],
-    final: "Encontraste todo lo que me recuerda a ti." } },
+    final: "¡Las encontraste todas! Cada palabra me lleva a ti, pero mi favorita siempre va a ser Mey. ♥" } },
 
   19: { titulo: "Cofre con candados", tipo: "cofre", datos: {
     candados: [
@@ -181,14 +181,14 @@ const CONTENIDO = {
     ],
     final: "Adentro hay un vale que no caduca: cuando necesites que te escuche, aquí estoy." } },
 
-  20: { titulo: "Tu año según yo", tipo: "diapositivas", datos: {
+  20: { titulo: "Tu año según yo", tipo: "resumen", datos: {
     laminas: [
-      { grande: "Top 1",       texto: "Lo mejor de mi año: haberte tenido cerca, aunque sea a distancia." },
-      { grande: "Infinito",    texto: "Veces que me hiciste reír sin proponértelo." },
-      { grande: "5 estrellas", texto: "Calificación de tu amistad. Cero reseñas negativas." },
-      { grande: "0 km",        texto: "Distancia entre tú y mis ganas de que te vaya bien. Cualquier otro kilometraje no cuenta." },
-      { grande: "Peonía",      texto: "Tu flor del año: floreciendo en pleno invierno." },
-      { grande: "2027",        texto: "Lo que viene: más mensajes, más risas y un año entero para seguir brillando." }
+      { arriba: "Mey, esto fue", grande: "tu 2026", texto: "Un resumen nada objetivo, hecho por tu fan número uno." },
+      { arriba: "Lo mejor de mi año", grande: "Tú", texto: "Haberte tenido cerca, aunque fuera a la distancia." },
+      { arriba: "Veces que me hiciste reír", grande: "∞", texto: "Perdí la cuenta. Muchas sin que te lo propusieras." },
+      { arriba: "Tu flor del año", grande: "Peonía", texto: "Floreciendo hasta en pleno invierno." },
+      { arriba: "Calificación de tu amistad", grande: "★★★★★", texto: "Cero reseñas negativas." },
+      { arriba: "Lo que viene", grande: "2027", texto: "Más mensajes, más risas y un año entero para seguir brillando." }
     ] } },
 
   21: { titulo: "Árbol de Navidad", tipo: "arbol", datos: {
@@ -196,20 +196,21 @@ const CONTENIDO = {
     mensajes: ["Eres divertida.", "Eres valiente.", "Eres creativa.", "Eres tierna.", "Eres inteligente.", "Eres única.", "Eres importante para mí.", "Eres luz."],
     final: "¡Árbol encendido!" } },
 
-  22: { titulo: "Historia interactiva", tipo: "historia", datos: {
+  22: { titulo: "El regalo sin nombre", tipo: "historia", datos: {
     escenas: {
-      inicio:  { texto: "Es Nochebuena y la estrella de la punta del árbol desapareció. ¿Dónde buscas, Mey?", opciones: [ { texto: "En el jardín nevado", va: "jardin" }, { texto: "En la biblioteca", va: "libros" } ] },
-      jardin:  { texto: "Entre la nieve hay una peonía abierta. Brilla un poquito.", opciones: [ { texto: "Mirar dentro de la flor", va: "final" }, { texto: "Volver adentro", va: "libros" } ] },
-      libros:  { texto: "Un libro se abre solo. Dice: la luz no se busca lejos.", opciones: [ { texto: "Mirarte en la ventana", va: "final" }, { texto: "Salir al jardín", va: "jardin" } ] },
-      final:   { texto: "Ahí estaba la estrella: reflejada en ti. Nunca se había perdido.\n\nFin." }
+      inicio: { arte: "puerta", texto: "Es Nochebuena. Mey abre la puerta y encuentra un regalo con una nota: \"Se me cayó la etiqueta. Ayúdame a llegar con mi dueña antes de medianoche\".", opciones: [ { texto: "Preguntar en la casa de las galletas", va: "cocina" }, { texto: "Seguir las huellas en la nieve", va: "nieve" } ] },
+      cocina: { arte: "cocina", texto: "En la casa huele a galletas. Un gatito blanco olfatea el regalo, maúlla y sale corriendo, como si quisiera que lo siguieras.", opciones: [ { texto: "Seguir al gatito", va: "gato" } ] },
+      nieve:  { arte: "nieve", texto: "Las huellas son pequeñitas. Terminan junto a un pino, donde un gatito blanco tiembla de frío.", opciones: [ { texto: "Abrigarlo con tu bufanda", va: "gato" } ] },
+      gato:   { arte: "gato", texto: "El gatito trae en el collar la etiqueta perdida. Está al revés y llena de nieve.", opciones: [ { texto: "Limpiar la etiqueta y leerla", va: "final" } ] },
+      final:  { arte: "fin", texto: "La etiqueta dice: \"Para Mey, que siempre se preocupa por los demás. Este regalo es para que recuerdes que también mereces que te cuiden\".\n\nEl regalo era para ti desde el principio. Fin." }
     } } },
 
   23: { titulo: "Vístete para Navidad", tipo: "vestir", datos: {
-    intro: "Arma tu look navideño.",
-    final: "Preciosa. Como siempre." } },
+    intro: "Arma el look de Mey.",
+    final: "¡Preciosa! Ya estás lista para la foto." } },
 
-  24: { titulo: "La carta larga", tipo: "carta", datos: {
-    texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella son mi recordatorio favorito: aunque estén lejos en el cielo, comparten la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\nZaira" } },
+  24: { titulo: "Carta de Nochebuena", tipo: "nochebuena", datos: {
+    texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella son mi recordatorio favorito: aunque estén lejos en el cielo, comparten la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Nochebuena.\n\nCon todo mi cariño,\nZaira" } },
 
   25: { titulo: "El gran final", tipo: "final", datos: {
     intro: "Llegaste, Mey.",

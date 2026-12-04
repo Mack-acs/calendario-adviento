@@ -83,15 +83,15 @@ function dibujar() {
     boton.className = "casilla";
     boton.dataset.dia = n;
     if (FORMAS[n]) boton.dataset.forma = FORMAS[n];
-    boton.setAttribute("aria-label", "Regalo del día " + n);
+    boton.setAttribute("aria-label", "Casilla del día " + n);
 
+    // Detrás de cada puertita de papel hay un dibujo
+    const nombres = Object.keys(ICONOS);
+    let frente = '<span class="adorno">✦</span><span class="num">' + n + "</span>";
     if (n === 25) {
-      boton.innerHTML = '<span class="sobre">El gran día</span>';
+      frente = '<span class="sobre">El gran día</span><span class="num">25</span><span class="etiqueta">' + ETIQUETA_FINAL + "</span>";
     }
-    boton.insertAdjacentHTML("beforeend", '<span class="num">' + n + '</span><span class="lazo"></span>');
-    if (n === 25) {
-      boton.insertAdjacentHTML("beforeend", '<span class="etiqueta">' + ETIQUETA_FINAL + "</span>");
-    }
+    boton.innerHTML = '<span class="dentro">' + ICONOS[nombres[n % nombres.length]] + '</span><span class="puerta">' + frente + "</span>";
 
     if (n > hoy) {
       boton.classList.add("bloqueada");
@@ -107,51 +107,24 @@ function dibujar() {
   });
 }
 
-// ---------- Escena de apertura: el regalo grande se abre al frente ----------
-const COLORES_CONFETI = ["#ff7aa8", "#f2d6a0", "#fff5dc", "#ffb3cf", "#ffffff"];
-const escena = document.getElementById("escena");
-const regaloGrande = document.getElementById("regalo-grande");
-
-function lanzarConfeti() {
-  for (let i = 0; i < 46; i++) {
-    const pieza = document.createElement("span");
-    pieza.className = "confeti-pieza";
-    pieza.style.setProperty("--c", COLORES_CONFETI[i % COLORES_CONFETI.length]);
-    pieza.style.setProperty("--dx", Math.random() * 520 - 260 + "px");
-    pieza.style.setProperty("--dy", Math.random() * 500 - 380 + "px");
-    pieza.style.setProperty("--giro", Math.random() * 720 - 360 + "deg");
-    escena.appendChild(pieza);
-    setTimeout(() => pieza.remove(), 1400);
-  }
-}
+// ---------- Abrir la puertita de papel ----------
+let abriendo = false;
 
 function abrir(n, boton) {
-  if (n > diaActual()) return;
-
-  const yaAbierta = leerAbiertas().includes(n);
-  const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (yaAbierta || sinAnimacion) {
+  if (n > diaActual() || abriendo) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     mostrar(n);
     return;
   }
-
-  // El regalo grande toma el color de la casilla tocada
-  const color = n === 25 ? "#e0b24f" : getComputedStyle(boton).backgroundColor;
-  regaloGrande.style.setProperty("--caja", color);
-  regaloGrande.className = "regalo-grande";
-  escena.classList.remove("oculto");
-
-  setTimeout(() => regaloGrande.classList.add("agitar"), 700);
+  abriendo = true;
+  // Si ya estaba abierta, se cierra un instante para volver a abrirla
+  boton.classList.remove("abierta", "lista");
+  void boton.offsetWidth;
+  setTimeout(() => boton.classList.add("abriendo"), 30);
   setTimeout(() => {
-    regaloGrande.classList.remove("agitar");
-    regaloGrande.classList.add("abierta");
-    lanzarConfeti();
-  }, 1350);
-  setTimeout(() => regaloGrande.classList.add("fuera"), 2000);
-  setTimeout(() => {
-    escena.classList.add("oculto");
+    abriendo = false;
     mostrar(n);
-  }, 2300);
+  }, 950);
 }
 
 function mostrar(n) {
@@ -171,6 +144,7 @@ function cerrar() {
   if (limpiar) limpiar();
   limpiar = null;
   modal.classList.add("oculto");
+  modal.querySelectorAll(".cae").forEach((x) => x.remove());
 }
 
 document.getElementById("cerrar").addEventListener("click", cerrar);
@@ -194,4 +168,4 @@ function nevar() {
 }
 
 nevar();
-dibujar();
+document.addEventListener("DOMContentLoaded", dibujar);
