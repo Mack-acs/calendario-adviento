@@ -108,7 +108,7 @@ function dibujar() {
 }
 
 // ---------- Escena de apertura: el regalo grande se abre al frente ----------
-const COLORES_CONFETI = ["#ff4d6d", "#ffd36e", "#5fd28a", "#ff9ec2", "#ffffff"];
+const COLORES_CONFETI = ["#ff7aa8", "#f2d6a0", "#fff5dc", "#ffb3cf", "#ffffff"];
 const escena = document.getElementById("escena");
 const regaloGrande = document.getElementById("regalo-grande");
 

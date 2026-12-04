@@ -14,16 +14,26 @@ const CONTENIDO = {
       { etiqueta: "Nenúfar", texto: "Como el nenúfar, sigues brillando aunque el agua se mueva." }
     ] } },
 
-  3: { titulo: "Ruleta de vales", tipo: "ruleta", datos: {
-    intro: "Gira la ruleta y reclama tu vale.",
-    premios: [
-      "Vale por una videollamada de dos horas, sin prisas.",
-      "Vale por una película vista juntas a distancia.",
-      "Vale por una carta escrita a mano (te la mando).",
-      "Vale por elegir tú lo que hacemos en la próxima llamada.",
-      "Vale por un dibujo hecho por mí, aunque me salga feo.",
-      "Vale por un día entero de mensajes sin parar."
-    ] } },
+  3: { titulo: "¿Qué flor eres?", tipo: "quiz", datos: {
+    preguntas: [
+      { texto: "Un día libre perfecto es...", opciones: [
+        { texto: "Leyendo mientras llueve afuera", da: "nenufar" },
+        { texto: "Arreglándome bonito para lucirme", da: "peonia" },
+        { texto: "Viendo un anime sin parar", da: "tulipan" } ] },
+      { texto: "Tu superpoder sería...", opciones: [
+        { texto: "Hacer reír a cualquiera", da: "tulipan" },
+        { texto: "Calmar cualquier tormenta", da: "nenufar" },
+        { texto: "Brillar con solo entrar a un lugar", da: "peonia" } ] },
+      { texto: "Si fueras un clima, serías...", opciones: [
+        { texto: "Una lluvia suave", da: "nenufar" },
+        { texto: "Un sol de primavera", da: "tulipan" },
+        { texto: "Un atardecer de otoño", da: "peonia" } ] }
+    ],
+    resultados: {
+      peonia:  { titulo: "Eres una peonía", texto: "Escribe aquí por qué ella es peonía: elegante, con presencia, de las que llenan todo de color." },
+      tulipan: { titulo: "Eres un tulipán", texto: "Escribe aquí por qué ella es tulipán: alegre, divertida, de las que contagian buen humor." },
+      nenufar: { titulo: "Eres un nenúfar", texto: "Escribe aquí por qué ella es nenúfar: tranquila, profunda, de las que flotan sin perder su belleza." }
+    } } },
 
   4: { titulo: "Carta de personaje", tipo: "ficha", datos: {
     lineas: [
@@ -74,15 +84,15 @@ const CONTENIDO = {
   9:  { titulo: "Atrapa estrellas",     tipo: "pendiente" },
 
   10: { titulo: "Memorama de recuerdos", tipo: "memorama", datos: {
-    intro: "Encuentra las parejas.",
-    final: "Las encontraste todas. Gracias por cada recuerdo.",
+    intro: "Encuentra las parejas. Cada una esconde algo que me recuerda a ti.",
+    final: "Las encontraste todas. Todo esto me recuerda a ti.",
     pares: [
-      { simbolo: "Luna",     texto: "La luna: lo que nos une aunque estemos lejos." },
-      { simbolo: "Estrella", texto: "La estrella: lo que brilla cuando estamos juntas." },
-      { simbolo: "Peonía",   texto: "La peonía: tu flor, siempre tuya." },
-      { simbolo: "Lluvia",   texto: "La lluvia: los días tranquilos que te gustan." },
-      { simbolo: "Libro",    texto: "El libro: las historias que compartimos." },
-      { simbolo: "Pulsera",  texto: "La pulsera: la promesa de que seguimos cerca." }
+      { simbolo: "Luna",     texto: "La luna de nuestra pulsera: aunque estemos lejos, es la misma luna para las dos." },
+      { simbolo: "Estrella", texto: "La estrella: brilla incluso en los días nublados, como tú." },
+      { simbolo: "Peonía",   texto: "La peonía: tu flor. Cada vez que veo una, pienso en ti." },
+      { simbolo: "Lluvia",   texto: "La lluvia: sé que te encanta, y ahora a mí también me recuerda a ti." },
+      { simbolo: "Libro",    texto: "Los libros: tus mundos favoritos para escaparte un rato." },
+      { simbolo: "Pulsera",  texto: "La pulsera: nuestra promesa de seguir cerca." }
     ] } },
 
   11: { titulo: "Constelación",          tipo: "pendiente" },
@@ -121,17 +131,15 @@ const CONTENIDO = {
   18: { titulo: "Sopa de letras",        tipo: "pendiente" },
   19: { titulo: "Cofre con candados",    tipo: "pendiente" },
 
-  20: { titulo: "Lista de planes", tipo: "ficha", datos: {
-    marcable: true,
-    lineas: [
-      "Ver una película juntas, las dos en el mismo cuarto",
-      "Caminar bajo la lluvia",
-      "Ir a una librería y elegir un libro cada una",
-      "Comer algo rico sin prisa",
-      "Sacarnos muchas fotos",
-      "Escribir nuestra próxima lista de planes"
-    ],
-    pie: "Toca cada plan para tacharlo cuando lo cumplamos." } },
+  20: { titulo: "Tu año según yo", tipo: "diapositivas", datos: {
+    laminas: [
+      { grande: "Top 1",       texto: "Lo mejor de mi año: haberte tenido cerca, aunque sea a distancia." },
+      { grande: "Infinito",    texto: "Veces que me hiciste reír sin proponértelo." },
+      { grande: "5 estrellas", texto: "Calificación de tu amistad. Cero reseñas negativas." },
+      { grande: "0 km",        texto: "Distancia entre tú y mis ganas de que te vaya bien. Cualquier otro kilometraje no cuenta." },
+      { grande: "Peonía",      texto: "Tu flor del año: floreciendo en pleno invierno." },
+      { grande: "2027",        texto: "Lo que viene: más mensajes, más risas y un año entero para seguir brillando." }
+    ] } },
 
   21: { titulo: "Árbol de Navidad",      tipo: "pendiente" },
   22: { titulo: "Historia interactiva",  tipo: "pendiente" },
