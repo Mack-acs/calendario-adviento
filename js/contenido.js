@@ -6,8 +6,8 @@ const CONTENIDO = {
   1: { titulo: "Sobre de bienvenida", tipo: "carta", datos: {
     texto: "Hola.\n\nHice esto con mucho cariño para acompañarte hasta Navidad. Cada día se abre una casilla nueva, y cada una es un regalo distinto.\n\nNo te adelantes, que las futuras están bloqueadas. Empieza ya." } },
 
-  2: { titulo: "Jardín que florece", tipo: "tarjetas", datos: {
-    intro: "Toca una flor.",
+  2: { titulo: "Jardín que florece", tipo: "jardin", datos: {
+    intro: "Toca cada brote para verlo florecer.",
     items: [
       { etiqueta: "Peonía",  texto: "Como la peonía, llegas y llenas todo de color." },
       { etiqueta: "Tulipán", texto: "Como el tulipán, siempre vuelves a florecer, incluso después del frío." },

@@ -265,7 +265,7 @@ h1 { font-style: italic; font-weight: 600; line-height: 1.15; text-wrap: balance
 /* ---------- Juegos nuevos ---------- */
 .cielo { position: relative; height: 260px; margin-bottom: 1rem; overflow: hidden; border-radius: 18px; background: linear-gradient(#241338, #5b2a52); color: #fff; }
 .cielo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cielo polyline, .cielo path { fill: none; stroke: var(--oro); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.cielo > svg polyline, .cielo > svg path { fill: none; stroke: var(--oro); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .estrella { position: absolute; border: 0; background: none; color: #ffe59a; font-size: 2.4rem; cursor: pointer; text-shadow: 0 0 14px #ffd36e; animation: flotar 1.4s ease-in-out infinite alternate; }
 .estrella.atrapada { animation: atrapar .6s forwards; }
 @keyframes flotar { to { transform: translateY(-14px) rotate(14deg); } }
@@ -306,3 +306,23 @@ h1 { font-style: italic; font-weight: 600; line-height: 1.15; text-wrap: balance
 .p-vestido { top: 146px; width: 150px; height: 104px; background: var(--vestido); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
 
 @media (prefers-reduced-motion: reduce) { h1, .casilla, .estrella, .petalo { animation: none; } .petalo { display: none; } }
+
+/* ---------- Jardín ---------- */
+.cielo.jardin { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; height: 270px; padding: 0 4px 8px; }
+.maceta { display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #fff; font: 700 .9rem var(--fuente-texto); cursor: pointer; }
+.cielo .maceta svg { position: static; width: 100%; height: 210px; overflow: visible; }
+.cielo .maceta .tallo { fill: none; stroke: #6fae86; stroke-width: 4px; stroke-linecap: round; }
+.follaje { fill: #5e9c77; }
+.brote { fill: #8fc49f; animation: latir 1.2s ease-in-out infinite alternate; }
+.flor { opacity: 0; }
+.cielo .maceta .hoja-flor { stroke: rgba(120, 30, 70, .25); stroke-width: 1px; transform-origin: 0 0; }
+.abierta-flor .brote { display: none; }
+.abierta-flor .flor { opacity: 1; animation: asomar .5s ease-out; }
+.abierta-flor .hoja-flor { animation: abrirse .9s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.abierta-flor .tallo { stroke-dasharray: 1; animation: crecer .7s ease-out; }
+.abierta-flor svg { filter: drop-shadow(0 0 8px rgba(255, 214, 230, .45)); }
+@keyframes latir { to { transform: scale(1.35); } }
+@keyframes asomar { from { opacity: 0; } }
+@keyframes abrirse { from { transform: scale(.1) rotate(-40deg); opacity: 0; } }
+@keyframes crecer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .brote, .maceta * { animation: none !important; } }
