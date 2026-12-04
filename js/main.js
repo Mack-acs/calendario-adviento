@@ -107,19 +107,51 @@ function dibujar() {
   });
 }
 
-// ---------- Abrir el regalo: primero se desenvuelve, luego aparece el contenido ----------
+// ---------- Escena de apertura: el regalo grande se abre al frente ----------
+const COLORES_CONFETI = ["#ff4d6d", "#ffd36e", "#5fd28a", "#ff9ec2", "#ffffff"];
+const escena = document.getElementById("escena");
+const regaloGrande = document.getElementById("regalo-grande");
+
+function lanzarConfeti() {
+  for (let i = 0; i < 46; i++) {
+    const pieza = document.createElement("span");
+    pieza.className = "confeti-pieza";
+    pieza.style.setProperty("--c", COLORES_CONFETI[i % COLORES_CONFETI.length]);
+    pieza.style.setProperty("--dx", Math.random() * 520 - 260 + "px");
+    pieza.style.setProperty("--dy", Math.random() * 500 - 380 + "px");
+    pieza.style.setProperty("--giro", Math.random() * 720 - 360 + "deg");
+    escena.appendChild(pieza);
+    setTimeout(() => pieza.remove(), 1400);
+  }
+}
+
 function abrir(n, boton) {
   if (n > diaActual()) return;
 
   const yaAbierta = leerAbiertas().includes(n);
   const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   if (yaAbierta || sinAnimacion) {
     mostrar(n);
     return;
   }
-  boton.classList.add("abriendo");
-  setTimeout(() => mostrar(n), 650);
+
+  // El regalo grande toma el color de la casilla tocada
+  const color = n === 25 ? "#e0b24f" : getComputedStyle(boton).backgroundColor;
+  regaloGrande.style.setProperty("--caja", color);
+  regaloGrande.className = "regalo-grande";
+  escena.classList.remove("oculto");
+
+  setTimeout(() => regaloGrande.classList.add("agitar"), 700);
+  setTimeout(() => {
+    regaloGrande.classList.remove("agitar");
+    regaloGrande.classList.add("abierta");
+    lanzarConfeti();
+  }, 1350);
+  setTimeout(() => regaloGrande.classList.add("fuera"), 2000);
+  setTimeout(() => {
+    escena.classList.add("oculto");
+    mostrar(n);
+  }, 2300);
 }
 
 function mostrar(n) {
@@ -145,4 +177,21 @@ document.getElementById("cerrar").addEventListener("click", cerrar);
 modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 
+// ---------- Nieve de fondo ----------
+function nevar() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 40; i++) {
+    const copo = document.createElement("span");
+    const t = 3 + Math.random() * 5;
+    copo.className = "copo";
+    copo.style.cssText =
+      "left:" + Math.random() * 100 + "%;width:" + t + "px;height:" + t + "px;" +
+      "animation-duration:" + (8 + Math.random() * 10) + "s;" +
+      "animation-delay:-" + Math.random() * 15 + "s;" +
+      "--deriva:" + (Math.random() * 80 - 40) + "px";
+    document.body.appendChild(copo);
+  }
+}
+
+nevar();
 dibujar();

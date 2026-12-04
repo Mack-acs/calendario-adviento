@@ -1,79 +1,127 @@
-/* Casillas como regalos envueltos. Se carga DESPUÉS de tema.css. */
+/* Regalos, escena de apertura, nieve y luces. Se carga AL FINAL, después de style.css y tema.css. */
 :root {
-  --oro: #e8c46a;
-  --oro-claro: #fff0b8;
-  --celda: min(20vw, 140px);
+  --fuente-titulo: "Mountains of Christmas", Georgia, serif;
+  --fuente-carta: "Caveat", "Quicksand", cursive;
+  --oro: #f5c76b;
+  --oro-claro: #fff3c9;
+  --celda: min(21vw, 150px);
   --cinta-v: linear-gradient(90deg, #c99a3a, var(--oro) 40%, var(--oro-claro) 50%, var(--oro) 60%, #c99a3a);
   --cinta-h: linear-gradient(180deg, #c99a3a, var(--oro) 40%, var(--oro-claro) 50%, var(--oro) 60%, #c99a3a);
 }
 
-/* ---------- Mosaico ---------- */
+body {
+  background:
+    radial-gradient(circle at 15% 5%, rgba(249, 168, 196, 0.22), transparent 40%),
+    radial-gradient(circle at 85% 95%, rgba(193, 18, 31, 0.3), transparent 45%),
+    linear-gradient(180deg, #0f2e1f, #16382a 55%, #3a1220);
+  background-attachment: fixed;
+}
+
+main { position: relative; z-index: 1; }
+
+h1 {
+  font-family: var(--fuente-titulo);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 9vw, 3.8rem);
+  color: #ffd7e4;
+  text-shadow: 0 2px 0 #b3122a, 0 0 26px rgba(245, 199, 107, 0.45);
+}
+
+/* ---------- Luces y nieve ---------- */
+.luces { position: relative; z-index: 2; height: 24px; }
+.luces::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12px 12px, #ff4d6d 0 6px, transparent 7px),
+    radial-gradient(circle at 36px 12px, #5fd28a 0 6px, transparent 7px),
+    radial-gradient(circle at 60px 12px, #ffd36e 0 6px, transparent 7px),
+    radial-gradient(circle at 84px 12px, #ff9ec2 0 6px, transparent 7px);
+  background-size: 96px 24px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+  animation: titilar 2.2s ease-in-out infinite alternate;
+}
+@keyframes titilar { from { opacity: 0.55; } to { opacity: 1; } }
+
+.copo {
+  position: fixed;
+  top: -12px;
+  z-index: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: caer linear infinite;
+}
+@keyframes caer { to { transform: translate(var(--deriva), 108vh); } }
+
+/* ---------- Mosaico de regalos ---------- */
 #calendario {
+  display: grid;
   grid-template-columns: repeat(4, var(--celda));
   grid-auto-rows: var(--celda);
   grid-auto-flow: dense;
   justify-content: center;
   gap: 0.6rem;
 }
-
 #calendario .casilla[data-forma="ancha"]  { grid-column: span 2; }
 #calendario .casilla[data-forma="alta"]   { grid-row: span 2; }
 #calendario .casilla[data-forma="grande"] { grid-column: span 2; grid-row: span 2; }
 
-/* ---------- Caja envuelta ---------- */
 #calendario .casilla {
   position: relative;
   aspect-ratio: auto;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
-  padding: 0.4rem 0.55rem;
+  padding: 0.45rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  font: 600 0.85rem var(--fuente-texto);
+  font: 700 1rem var(--fuente-titulo);
 }
 
-#calendario .casilla:nth-child(4n+1) { background: #b3203a; color: #fff1f5; }
-#calendario .casilla:nth-child(4n+2) { background: #fbe3ea; color: #5a1a2a; }
-#calendario .casilla:nth-child(4n+3) { background: #2f7a4f; color: #fff1f5; }
-#calendario .casilla:nth-child(4n)   { background: #f2a7c0; color: #4a1226; }
+/* Papeles de regalo: lunares, rayas, puntos y dulce */
+#calendario .casilla:nth-child(4n+1) { background: radial-gradient(circle, rgba(255,255,255,.3) 2px, transparent 2.5px) 0 0 / 16px 16px, #b3122a; }
+#calendario .casilla:nth-child(4n+2) { background: linear-gradient(135deg, rgba(193,18,31,.2) 25%, transparent 25% 50%, rgba(193,18,31,.2) 50% 75%, transparent 75%) 0 0 / 18px 18px, #fde4ec; }
+#calendario .casilla:nth-child(4n+3) { background: repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 6px, transparent 6px 12px), #1f6b43; }
+#calendario .casilla:nth-child(4n)   { background: radial-gradient(circle, rgba(224,82,126,.4) 3px, transparent 3.5px) 0 0 / 20px 20px, #f6b6cb; }
 
-/* Cinta vertical y horizontal */
 #calendario .casilla::before,
-#calendario .casilla::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
+#calendario .casilla::after { content: ""; position: absolute; pointer-events: none; }
 #calendario .casilla::before { left: calc(50% - 5px); top: 0; bottom: 0; width: 10px; background: var(--cinta-v); }
 #calendario .casilla::after  { top: calc(50% - 5px); left: 0; right: 0; height: 10px; background: var(--cinta-h); }
 
-/* Lazo */
 #calendario .lazo {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 38%;
-  max-width: 46px;
+  max-width: 48px;
   aspect-ratio: 5 / 3;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle, var(--oro-claro) 0 16%, transparent 17%), var(--oro);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
   pointer-events: none;
 }
 
-#calendario .num { position: relative; z-index: 1; }
-
-/* ---------- Estados ---------- */
-#calendario .casilla.bloqueada { filter: grayscale(0.5) brightness(0.55); opacity: 1; }
-
-#calendario .casilla.lista {
-  box-shadow: 0 0 16px rgba(246, 189, 208, 0.6);
-  animation: sacudir 2.8s ease-in-out infinite;
+/* El número va en una etiquetita */
+#calendario .num {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: #fff8f0;
+  color: #8a1a30;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+#calendario .casilla.bloqueada { filter: grayscale(0.55) brightness(0.55); opacity: 1; }
+#calendario .casilla.lista { box-shadow: 0 0 18px rgba(255, 215, 228, 0.7); animation: sacudir 2.8s ease-in-out infinite; }
 #calendario .casilla.abierta { opacity: 0.7; }
 #calendario .casilla.abierta::before,
 #calendario .casilla.abierta::after,
@@ -86,35 +134,19 @@
   94% { transform: rotate(-2deg); }
 }
 
-/* ---------- Efecto de abrir el regalo ---------- */
-#calendario .casilla.abriendo { z-index: 5; pointer-events: none; animation: abrir 0.65s ease-in forwards; }
-#calendario .casilla.abriendo::before,
-#calendario .casilla.abriendo::after { animation: soltar 0.45s ease-in forwards; }
-#calendario .casilla.abriendo .lazo { animation: volar 0.5s ease-in forwards; }
-
-@keyframes abrir {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.15) rotate(-3deg); }
-  100% { transform: scale(1.3); opacity: 0; }
-}
-@keyframes soltar { to { opacity: 0; } }
-@keyframes volar  { to { transform: translate(-50%, -280%) rotate(30deg); opacity: 0; } }
-
-/* ---------- El gran día (25) ---------- */
+/* El gran día */
 #calendario .casilla[data-dia="25"] {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   padding: 0.8rem;
-  background: linear-gradient(145deg, #f6dc8c, #d9a93f);
+  background: linear-gradient(145deg, #f8e19a, #d9a93f);
   color: #5b3a05;
   --cinta-v: linear-gradient(90deg, #efe6d8, #fffaf0 50%, #efe6d8);
   --cinta-h: linear-gradient(180deg, #efe6d8, #fffaf0 50%, #efe6d8);
 }
-
-#calendario .casilla[data-dia="25"] .sobre { position: relative; z-index: 1; font-size: 0.8rem; }
-#calendario .casilla[data-dia="25"] .num { font: 600 2.8rem/1 var(--fuente-titulo); }
-
+#calendario .casilla[data-dia="25"] .sobre { position: relative; z-index: 1; font-size: 1rem; }
+#calendario .casilla[data-dia="25"] .num { font-size: 2.6rem; line-height: 1.1; padding: 0 0.7rem; }
 #calendario .etiqueta {
   position: absolute;
   right: 0.6rem;
@@ -124,11 +156,113 @@
   border-radius: 6px 14px 14px 6px;
   background: #e0b24f;
   color: #4a2f04;
-  font: italic 600 0.95rem var(--fuente-titulo);
+  font: 700 0.95rem var(--fuente-titulo);
   transform: rotate(-8deg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Escena: el regalo grande se abre ---------- */
+.escena {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(10, 24, 17, 0.9);
+  animation: aparecer 0.3s both;
+}
+.escena.oculto { display: none; }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+.regalo-grande {
+  --caja: #b3122a;
+  position: relative;
+  width: min(62vw, 240px);
+  aspect-ratio: 1;
+  animation: rebote 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.regalo-grande.agitar { animation: agitar 0.6s ease-in-out; }
+.regalo-grande.fuera  { animation: salir 0.3s ease-in forwards; }
+@keyframes rebote { from { transform: scale(0.2) translateY(60px); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes agitar { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(5deg); } }
+@keyframes salir  { to { transform: scale(1.5); opacity: 0; } }
+
+.regalo-grande .cuerpo {
+  position: absolute;
+  left: 7%; right: 7%; top: 36%; bottom: 0;
+  border-radius: 6px 6px 14px 14px;
+  background: var(--caja);
+  box-shadow: inset -14px 0 0 rgba(0, 0, 0, 0.12);
+}
+.regalo-grande .cuerpo::before,
+.regalo-grande .tapa::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 14px); top: 0; bottom: 0; width: 28px;
+  background: var(--cinta-v);
+}
+.regalo-grande .tapa {
+  position: absolute;
+  left: 0; right: 0; top: 16%; height: 22%;
+  border-radius: 10px;
+  background: var(--caja);
+  filter: brightness(1.15);
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.7s;
+}
+.regalo-grande .lazo-g {
+  position: absolute;
+  left: 50%; top: -42%;
+  width: 46%;
+  aspect-ratio: 5 / 3;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--oro-claro) 0 15%, transparent 16%), var(--oro);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.regalo-grande .brillo {
+  position: absolute;
+  left: 50%; top: 34%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 243, 201, 0.95), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.regalo-grande.abierta .tapa { transform: translateY(-190%) rotate(-26deg); opacity: 0; }
+.regalo-grande.abierta .brillo { opacity: 1; }
+
+.confeti-pieza {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 9px; height: 15px;
+  background: var(--c);
+  animation: lanzar 1.3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+@keyframes lanzar {
+  from { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--giro)); opacity: 0; }
+}
+
+/* ---------- Ventana del regalo, al frente ---------- */
+.modal { z-index: 10; }
+.modal-caja {
+  border: 2px solid var(--oro);
+  box-shadow: 0 0 40px rgba(245, 199, 107, 0.25);
+  animation: subir 0.6s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.modal-caja::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0; height: 8px;
+  background: var(--cinta-h);
+}
+.modal-caja h2 { font-style: normal; font-weight: 700; font-size: 2rem; color: var(--rosa); }
+.carta { font-family: var(--fuente-carta); font-size: 1.4rem; line-height: 1.45; }
+@keyframes subir { from { transform: translateY(50px) scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  #calendario .casilla.lista { animation: none; }
+  .copo, .luces::before, #calendario .casilla.lista { animation: none; }
+  .copo { display: none; }
 }

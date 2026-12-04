@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calendario de adviento</title>
+  <title>Veinticinco días para ti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/tema.css">
-<link rel="stylesheet" href="css/cajas.css">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/cajas.css">
 </head>
 <body>
+  <div class="luces"></div>
   <main>
     <header>
       <h1>Veinticinco días para ti</h1>
       <p>Una casilla por día. Hoy se abre la que brilla.</p>
     </header>
-
-    <section id="calendario" aria-label="Casillas del calendario"></section>
+    <section id="calendario" aria-label="Regalos del calendario"></section>
   </main>
 
   <div id="modal" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
@@ -27,6 +26,14 @@
       <button id="cerrar" type="button" aria-label="Cerrar">&times;</button>
       <h2 id="modal-titulo"></h2>
       <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="escena" class="escena oculto" aria-hidden="true">
+    <div id="regalo-grande" class="regalo-grande">
+      <div class="brillo"></div>
+      <div class="cuerpo"></div>
+      <div class="tapa"><span class="lazo-g"></span></div>
     </div>
   </div>
 
