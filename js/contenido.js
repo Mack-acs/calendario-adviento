@@ -138,7 +138,7 @@ const CONTENIDO = {
   23: { titulo: "Vístete para Navidad",  tipo: "pendiente" },
 
   24: { titulo: "La carta larga", tipo: "carta", datos: {
-    texto: "Escribe aquí la carta más sincera.\n\nHabla de la amistad, de la distancia y de lo que ha significado para ti tenerla en tu vida.\n\nTermina diciéndole que no deje que nada apague su brillo." } },
+    texto: "[Nombre],\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por [algo concreto que hizo por ti]. Gracias por [un recuerdo que te marcó]. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella de nuestra pulsera son mi recordatorio favorito: aunque estén lejos en el cielo, forman la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\n[Tu nombre]" } },
 
   25: { titulo: "El gran final",         tipo: "pendiente" }
 };

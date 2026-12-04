@@ -1,7 +1,12 @@
 // ---------- Configuración ----------
 const ANIO = 2026;
 const CLAVE_GUARDADO = "adviento-abiertas";
+const ETIQUETA_FINAL = "Hecho por Zaira ♥";
 const params = new URLSearchParams(location.search);
+
+// Orden en que aparecen las casillas (desordenadas a propósito) y su forma
+const ORDEN = [1, 7, 15, 25, 22, 10, 4, 9, 20, 18, 2, 13, 11, 5, 16, 23, 3, 6, 8, 12, 14, 17, 19, 21, 24];
+const FORMAS = { 1: "ancha", 9: "ancha", 13: "alta", 22: "alta", 25: "grande" };
 
 // ---------- Qué día es "hoy" para el calendario ----------
 function diaActual() {
@@ -66,18 +71,27 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalContenido = document.getElementById("modal-contenido");
 let limpiar = null;
 
-// ---------- Dibujar la cuadrícula ----------
+// ---------- Dibujar el mosaico de regalos ----------
 function dibujar() {
   calendario.innerHTML = "";
   const hoy = diaActual();
   const abiertas = leerAbiertas();
 
-  for (let n = 1; n <= 25; n++) {
+  ORDEN.forEach((n) => {
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "casilla";
     boton.dataset.dia = n;
-    boton.textContent = n;
+    if (FORMAS[n]) boton.dataset.forma = FORMAS[n];
+    boton.setAttribute("aria-label", "Regalo del día " + n);
+
+    if (n === 25) {
+      boton.innerHTML = '<span class="sobre">El gran día</span>';
+    }
+    boton.insertAdjacentHTML("beforeend", '<span class="num">' + n + '</span><span class="lazo"></span>');
+    if (n === 25) {
+      boton.insertAdjacentHTML("beforeend", '<span class="etiqueta">' + ETIQUETA_FINAL + "</span>");
+    }
 
     if (n > hoy) {
       boton.classList.add("bloqueada");
@@ -88,15 +102,27 @@ function dibujar() {
       boton.classList.add("lista");
     }
 
-    boton.addEventListener("click", () => abrir(n));
+    boton.addEventListener("click", () => abrir(n, boton));
     calendario.appendChild(boton);
-  }
+  });
 }
 
-// ---------- Abrir y cerrar un regalo ----------
-function abrir(n) {
+// ---------- Abrir el regalo: primero se desenvuelve, luego aparece el contenido ----------
+function abrir(n, boton) {
   if (n > diaActual()) return;
 
+  const yaAbierta = leerAbiertas().includes(n);
+  const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (yaAbierta || sinAnimacion) {
+    mostrar(n);
+    return;
+  }
+  boton.classList.add("abriendo");
+  setTimeout(() => mostrar(n), 650);
+}
+
+function mostrar(n) {
   const item = CONTENIDO[n];
   modalTitulo.textContent = item.titulo;
   modalContenido.innerHTML = "";

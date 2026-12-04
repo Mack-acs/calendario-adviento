@@ -1,0 +1,134 @@
+/* Casillas como regalos envueltos. Se carga DESPUÉS de tema.css. */
+:root {
+  --oro: #e8c46a;
+  --oro-claro: #fff0b8;
+  --celda: min(20vw, 140px);
+  --cinta-v: linear-gradient(90deg, #c99a3a, var(--oro) 40%, var(--oro-claro) 50%, var(--oro) 60%, #c99a3a);
+  --cinta-h: linear-gradient(180deg, #c99a3a, var(--oro) 40%, var(--oro-claro) 50%, var(--oro) 60%, #c99a3a);
+}
+
+/* ---------- Mosaico ---------- */
+#calendario {
+  grid-template-columns: repeat(4, var(--celda));
+  grid-auto-rows: var(--celda);
+  grid-auto-flow: dense;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+#calendario .casilla[data-forma="ancha"]  { grid-column: span 2; }
+#calendario .casilla[data-forma="alta"]   { grid-row: span 2; }
+#calendario .casilla[data-forma="grande"] { grid-column: span 2; grid-row: span 2; }
+
+/* ---------- Caja envuelta ---------- */
+#calendario .casilla {
+  position: relative;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  font: 600 0.85rem var(--fuente-texto);
+}
+
+#calendario .casilla:nth-child(4n+1) { background: #b3203a; color: #fff1f5; }
+#calendario .casilla:nth-child(4n+2) { background: #fbe3ea; color: #5a1a2a; }
+#calendario .casilla:nth-child(4n+3) { background: #2f7a4f; color: #fff1f5; }
+#calendario .casilla:nth-child(4n)   { background: #f2a7c0; color: #4a1226; }
+
+/* Cinta vertical y horizontal */
+#calendario .casilla::before,
+#calendario .casilla::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+#calendario .casilla::before { left: calc(50% - 5px); top: 0; bottom: 0; width: 10px; background: var(--cinta-v); }
+#calendario .casilla::after  { top: calc(50% - 5px); left: 0; right: 0; height: 10px; background: var(--cinta-h); }
+
+/* Lazo */
+#calendario .lazo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38%;
+  max-width: 46px;
+  aspect-ratio: 5 / 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--oro-claro) 0 16%, transparent 17%), var(--oro);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+#calendario .num { position: relative; z-index: 1; }
+
+/* ---------- Estados ---------- */
+#calendario .casilla.bloqueada { filter: grayscale(0.5) brightness(0.55); opacity: 1; }
+
+#calendario .casilla.lista {
+  box-shadow: 0 0 16px rgba(246, 189, 208, 0.6);
+  animation: sacudir 2.8s ease-in-out infinite;
+}
+
+#calendario .casilla.abierta { opacity: 0.7; }
+#calendario .casilla.abierta::before,
+#calendario .casilla.abierta::after,
+#calendario .casilla.abierta .lazo { opacity: 0.25; }
+
+@keyframes sacudir {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-3deg); }
+  90% { transform: rotate(3deg); }
+  94% { transform: rotate(-2deg); }
+}
+
+/* ---------- Efecto de abrir el regalo ---------- */
+#calendario .casilla.abriendo { z-index: 5; pointer-events: none; animation: abrir 0.65s ease-in forwards; }
+#calendario .casilla.abriendo::before,
+#calendario .casilla.abriendo::after { animation: soltar 0.45s ease-in forwards; }
+#calendario .casilla.abriendo .lazo { animation: volar 0.5s ease-in forwards; }
+
+@keyframes abrir {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes soltar { to { opacity: 0; } }
+@keyframes volar  { to { transform: translate(-50%, -280%) rotate(30deg); opacity: 0; } }
+
+/* ---------- El gran día (25) ---------- */
+#calendario .casilla[data-dia="25"] {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.8rem;
+  background: linear-gradient(145deg, #f6dc8c, #d9a93f);
+  color: #5b3a05;
+  --cinta-v: linear-gradient(90deg, #efe6d8, #fffaf0 50%, #efe6d8);
+  --cinta-h: linear-gradient(180deg, #efe6d8, #fffaf0 50%, #efe6d8);
+}
+
+#calendario .casilla[data-dia="25"] .sobre { position: relative; z-index: 1; font-size: 0.8rem; }
+#calendario .casilla[data-dia="25"] .num { font: 600 2.8rem/1 var(--fuente-titulo); }
+
+#calendario .etiqueta {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.8rem;
+  z-index: 2;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px 14px 14px 6px;
+  background: #e0b24f;
+  color: #4a2f04;
+  font: italic 600 0.95rem var(--fuente-titulo);
+  transform: rotate(-8deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #calendario .casilla.lista { animation: none; }
+}
