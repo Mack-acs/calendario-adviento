@@ -75,47 +75,6 @@ RENDERERS.foto = function (cont, datos) {
   return () => clearTimeout(espera);
 };
 
-// ---------- Ruleta de premios ----------
-RENDERERS.ruleta = function (cont, datos) {
-  const premios = datos.premios;
-  const seg = 360 / premios.length;
-  const colores = ["#c8283f", "#f6bdd0", "#2f7a4f"];
-  const trozos = premios
-    .map((_, i) => `${colores[i % 3]} ${i * seg}deg ${(i + 1) * seg}deg`)
-    .join(", ");
-
-  const zona = document.createElement("div");
-  zona.className = "ruleta-zona";
-  const rueda = document.createElement("div");
-  rueda.className = "ruleta";
-  rueda.style.background = `conic-gradient(${trozos})`;
-  zona.appendChild(rueda);
-
-  const boton = crearBoton("Girar", "btn");
-  const salida = document.createElement("p");
-  salida.className = "revelado";
-  salida.textContent = datos.intro || "";
-
-  let giro = 0;
-  let espera = null;
-
-  boton.addEventListener("click", () => {
-    boton.disabled = true;
-    const i = Math.floor(Math.random() * premios.length);
-    const destino = (360 - (i + 0.5) * seg - (giro % 360) + 360) % 360;
-    giro += 360 * 5 + destino;
-    rueda.style.transform = `rotate(${giro}deg)`;
-    espera = setTimeout(() => {
-      mostrarTexto(salida, premios[i]);
-      boton.disabled = false;
-      boton.textContent = "Girar otra vez";
-    }, 4100);
-  });
-
-  cont.append(zona, boton, salida);
-  return () => clearTimeout(espera);
-};
-
 // ---------- Memorama ----------
 RENDERERS.memorama = function (cont, datos) {
   const cartas = datos.pares.flatMap((p) => [p, p]).sort(() => Math.random() - 0.5);

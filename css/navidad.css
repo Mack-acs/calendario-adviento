@@ -1,8 +1,8 @@
 /* Hoja de estilos ÚNICA (reemplaza style.css, tema.css y cajas.css). Paleta de rosas con dorado champagne. */
 :root {
-  --fuente-titulo: "Mountains of Christmas", Georgia, serif;
-  --fuente-texto: "Quicksand", system-ui, sans-serif;
-  --fuente-carta: "Caveat", "Quicksand", cursive;
+  --fuente-titulo: "Fraunces", Georgia, serif;
+  --fuente-texto: "Nunito", system-ui, sans-serif;
+  --fuente-carta: "Dancing Script", cursive;
   --rosa-1: #fde3ec; --rosa-2: #f8b8cd; --rosa-3: #ee86ab; --rosa-4: #d4507f; --rosa-5: #a8305c;
   --oro: #f2d6a0; --oro-claro: #fff5dc;
   --tinta: #5a1a38;
@@ -228,3 +228,81 @@ h1 {
   .copo { display: none; }
   .luces::before, .casilla.lista { animation: none; }
 }
+/* ========== Detalles bonitos ========== */
+h1 { font-style: italic; font-weight: 600; line-height: 1.15; text-wrap: balance;
+  background: linear-gradient(100deg, #fde3ec 30%, #fff5dc 45%, #f2d6a0 50%, #fde3ec 70%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: destello 6s linear infinite; }
+@keyframes destello { to { background-position: -250% 0; } }
+.para { display: block; margin-top: .6rem; font: 700 1.8rem var(--fuente-carta); color: var(--oro); }
+
+/* Lazos con moño y cintas colgando */
+.lazo { background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.lazo::before, .lazo::after { content: ""; position: absolute; top: 5%; width: 50%; height: 80%; border: 4px solid var(--oro); background: var(--oro-claro); }
+.lazo::before { right: 50%; border-radius: 80% 20% 40% 80%; transform: rotate(14deg); transform-origin: right center; }
+.lazo::after  { left: 50%;  border-radius: 20% 80% 80% 40%; transform: rotate(-14deg); transform-origin: left center; }
+.casilla { border-radius: 16px; animation: llegar .6s both; transition: transform .25s, box-shadow .25s; }
+.casilla:nth-child(3n) { animation-delay: .1s; }
+.casilla:nth-child(3n+1) { animation-delay: .2s; }
+.casilla:not(:disabled):hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+.casilla.lista { animation: sacudir 2.8s ease-in-out infinite; }
+.casilla.bloqueada { filter: saturate(.7) brightness(.7); }
+@keyframes llegar { from { opacity: 0; translate: 0 24px; } }
+
+/* Pétalos que caen */
+.copo:nth-of-type(3n) { background: #ffc2d6; border-radius: 80% 0 80% 0; scale: 1.8; }
+.petalo { position: absolute; top: -20px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; background: #f48fb1; pointer-events: none; animation: petalo 4.5s linear both; }
+@keyframes petalo { to { transform: translate(40px, 110vh) rotate(540deg); } }
+
+.modal-caja { border-radius: 24px; }
+.modal-caja h2 { font-style: italic; font-weight: 600; font-size: 1.7rem; }
+.carta { font-size: 1.55rem; }
+.centrado { justify-content: center; }
+.centrado-texto { text-align: center; font-size: 2rem; min-height: 7rem; margin: 1rem 0; }
+.btn { display: block; margin: 0 auto 1rem; }
+.opciones .btn { margin: 0; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Juegos nuevos ---------- */
+.cielo { position: relative; height: 260px; margin-bottom: 1rem; overflow: hidden; border-radius: 18px; background: linear-gradient(#241338, #5b2a52); color: #fff; }
+.cielo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cielo polyline, .cielo path { fill: none; stroke: var(--oro); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.estrella { position: absolute; border: 0; background: none; color: #ffe59a; font-size: 2.4rem; cursor: pointer; text-shadow: 0 0 14px #ffd36e; animation: flotar 1.4s ease-in-out infinite alternate; }
+.estrella.atrapada { animation: atrapar .6s forwards; }
+@keyframes flotar { to { transform: translateY(-14px) rotate(14deg); } }
+@keyframes atrapar { to { transform: scale(2.4) rotate(180deg); opacity: 0; } }
+.punto { position: absolute; width: 30px; height: 30px; margin: -15px; border: 0; border-radius: 50%; background: #fff5dc; color: #5a1a38; font: 700 .8rem var(--fuente-texto); cursor: pointer; }
+.punto.on { background: var(--oro); box-shadow: 0 0 16px var(--oro); }
+.completa polyline { fill: rgba(242,214,160,.3); }
+.farol { position: absolute; bottom: -50px; width: 30px; height: 40px; border-radius: 45% 45% 25% 25%; background: radial-gradient(circle at 50% 80%, #fff5b0, #ff9f6e); box-shadow: 0 0 20px #ffb36e; animation: elevar 6s ease-out forwards; }
+@keyframes elevar { to { transform: translate(18px, -260px) scale(.55); opacity: .75; } }
+.hoja { position: relative; min-height: 220px; display: grid; place-items: center; padding: 1.5rem 1.2rem 2.4rem; margin-bottom: 1rem; border-radius: 4px 18px 18px 4px; border-left: 8px solid var(--rosa-4); background: #fffaf1; box-shadow: 0 6px 18px rgba(90,26,56,.2); font: italic 500 1.25rem/1.7 var(--fuente-titulo); text-align: center; transform-origin: left; }
+.hoja::after { content: attr(data-num); position: absolute; bottom: .6rem; font-size: .85rem; opacity: .6; }
+.hoja.voltear { animation: voltear .55s ease-out; }
+@keyframes voltear { from { transform: perspective(900px) rotateY(-70deg); opacity: .2; } }
+.mapa path { stroke-dasharray: .02 .02; }
+.lugar { position: absolute; top: 70%; padding: .3rem .8rem; border-radius: 999px; background: var(--rosa-3); font-weight: 700; }
+.lugar.uno { left: 7%; } .lugar.dos { right: 7%; }
+.viajera { position: absolute; left: 82%; top: 68%; font-size: 2rem; color: #ff8fb4; opacity: 0; }
+.mapa.enviado .viajera { animation: viajar 2.4s ease-in-out; }
+@keyframes viajar { 0% { left: 82%; top: 68%; opacity: 1; } 50% { left: 47%; top: 26%; opacity: 1; scale: 1.5; } 100% { left: 12%; top: 68%; opacity: 1; } }
+.sopa { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-bottom: .8rem; }
+.sopa button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--tinta); font: 700 .95rem var(--fuente-texto); cursor: pointer; }
+.sopa button.inicio { background: var(--oro); }
+.sopa button.ok { background: var(--rosa-3); color: #fff; }
+.chip { padding: .2rem .6rem; border-radius: 999px; background: #fff; font-size: .85rem; }
+.chip.ok { background: var(--rosa-3); color: #fff; text-decoration: line-through; }
+.candados { display: flex; justify-content: center; gap: 1rem; font-size: 2.2rem; margin-bottom: .8rem; }
+.pino { position: absolute; inset: 8% 18% 8%; background: linear-gradient(#5e9c77, #2f6b4f); clip-path: polygon(50% 0, 72% 33%, 62% 33%, 84% 64%, 70% 64%, 100% 100%, 0 100%, 30% 64%, 16% 64%, 38% 33%, 28% 33%); }
+.punta { position: absolute; left: 50%; top: 0; translate: -50% 0; font-size: 2rem; color: #8d7b8f; }
+.encendido .punta { color: #ffe59a; text-shadow: 0 0 18px #ffd36e; }
+.esfera { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #f48fb1; animation: entrar .4s; }
+.esfera.c1 { background: #f2d6a0; } .esfera.c2 { background: #c9b6f2; }
+.encendido .esfera { animation: titilar .8s infinite alternate; box-shadow: 0 0 12px #fff5dc; }
+.figura { --gorro: #c8455f; --bufanda: #8fae8b; --vestido: #e66b93; }
+.figura span { position: absolute; left: 50%; translate: -50% 0; }
+.p-cabeza { top: 52px; width: 86px; height: 86px; display: grid; place-items: center; border-radius: 50%; background: #f6d3bd; color: #5a1a38; }
+.p-gorro { top: 10px; width: 90px; height: 60px; z-index: 1; background: var(--gorro); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.p-bufanda { top: 132px; width: 80px; height: 20px; z-index: 1; border-radius: 10px; background: var(--bufanda); }
+.p-vestido { top: 146px; width: 150px; height: 104px; background: var(--vestido); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+
+@media (prefers-reduced-motion: reduce) { h1, .casilla, .estrella, .petalo { animation: none; } .petalo { display: none; } }

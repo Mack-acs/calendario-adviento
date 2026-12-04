@@ -22,7 +22,7 @@ RENDERERS.rasca = function (contenedor, datos) {
   ctx.fillStyle = "#e0527e";
   ctx.fillRect(0, 0, ANCHO, ALTO);
   ctx.fillStyle = "#f4b6c8";
-  ctx.font = "600 28px Quicksand, sans-serif";
+  ctx.font = "600 28px Nunito, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText(datos.pista || "Rasca aquí", ANCHO / 2, ALTO / 2 + 10);
 

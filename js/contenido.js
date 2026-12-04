@@ -30,14 +30,14 @@ const CONTENIDO = {
         { texto: "Un atardecer de otoño", da: "peonia" } ] }
     ],
     resultados: {
-      peonia:  { titulo: "Eres una peonía", texto: "Escribe aquí por qué ella es peonía: elegante, con presencia, de las que llenan todo de color." },
-      tulipan: { titulo: "Eres un tulipán", texto: "Escribe aquí por qué ella es tulipán: alegre, divertida, de las que contagian buen humor." },
-      nenufar: { titulo: "Eres un nenúfar", texto: "Escribe aquí por qué ella es nenúfar: tranquila, profunda, de las que flotan sin perder su belleza." }
+      peonia:  { titulo: "Eres una peonía", texto: "Elegante, con presencia, de las que llenan todo de color." },
+      tulipan: { titulo: "Eres un tulipán", texto: "Alegre, divertida, de las que contagian buen humor." },
+      nenufar: { titulo: "Eres un nenúfar", texto: "Tranquila, profunda, de las que flotan sin perder su belleza." }
     } } },
 
   4: { titulo: "Carta de personaje", tipo: "ficha", datos: {
     lineas: [
-      "Nombre: escribe aquí su nombre",
+      "Nombre: Mey",
       "Elemento: Brillo",
       "Arma: sarcasmo afilado",
       "Talento: hacer reír en el peor momento",
@@ -49,41 +49,44 @@ const CONTENIDO = {
   5: { titulo: "Lluvia rosa", tipo: "tarjetas", datos: {
     intro: "Toca una gota.",
     items: [
-      { etiqueta: "Gota 1", texto: "Razón 1: escribe aquí algo que admires de ella." },
-      { etiqueta: "Gota 2", texto: "Razón 2: algo que te haga reír de ella." },
-      { etiqueta: "Gota 3", texto: "Razón 3: algo que ella hizo por ti." },
-      { etiqueta: "Gota 4", texto: "Razón 4: algo que solo ustedes entienden." },
-      { etiqueta: "Gota 5", texto: "Razón 5: lo que más te alegra de tenerla." }
+      { etiqueta: "Gota 1", texto: "Admiro que sigas adelante aun en los días difíciles." },
+      { etiqueta: "Gota 2", texto: "Me haces reír como casi nadie." },
+      { etiqueta: "Gota 3", texto: "Haces que me sienta acompañada." },
+      { etiqueta: "Gota 4", texto: "Hay cosas que solo tú y yo entendemos." },
+      { etiqueta: "Gota 5", texto: "Me alegra poder ser yo contigo." }
     ] } },
 
   6: { titulo: "Rasca y descubre", tipo: "rasca", datos: {
     pista: "Rasca aquí",
-    texto: "Escribe aquí tu mensaje secreto." } },
+    texto: "Eres de mis cosas favoritas en el mundo." } },
 
   7: { titulo: "Frasco de papelitos", tipo: "tarjetas", datos: {
     aleatorio: true,
     boton: "Sacar un papelito",
     intro: "Hay seis papelitos en el frasco.",
     items: [
-      "Papelito 1: un recuerdo que te hace sonreír.",
-      "Papelito 2: algo que quieres que sepa.",
-      "Papelito 3: un reto pequeño para hoy.",
-      "Papelito 4: algo que aprendiste de ella.",
-      "Papelito 5: un plan para cuando se vean.",
-      "Papelito 6: un abrazo en forma de texto."
+      "Me gusta mucho que existas.",
+      "Puedes contarme lo que sea.",
+      "Reto de hoy: di una cosa bonita de ti.",
+      "Contigo aprendí que la distancia no borra el cariño.",
+      "Hoy toma agüita y descansa un rato.",
+      "Abrazo apretado, de los que duran. Ya llegó."
     ] } },
 
   8: { titulo: "Ábrelo cuando...", tipo: "tarjetas", datos: {
     intro: "Elige el sobre que necesites hoy.",
     items: [
-      { etiqueta: "Cuando estés triste",       texto: "Escribe aquí lo que le dirías para animarla." },
-      { etiqueta: "Cuando no puedas dormir",   texto: "Escribe aquí algo tranquilo para calmarla." },
-      { etiqueta: "Cuando necesites reír",     texto: "Escribe aquí un chiste o un recuerdo gracioso." }
+      { etiqueta: "Cuando estés triste",       texto: "Está bien no estar bien. Esto va a pasar, y mientras tanto aquí estoy." },
+      { etiqueta: "Cuando no puedas dormir",   texto: "Respira despacio. Imagina lluvia suave. Lo de mañana puede esperar a mañana." },
+      { etiqueta: "Cuando necesites reír",     texto: "¿Qué le dice un árbol de Navidad a otro? Oye, se te fundió el foquito." }
     ] } },
 
-  9:  { titulo: "Atrapa estrellas",     tipo: "pendiente" },
+  9: { titulo: "Atrapa estrellas", tipo: "estrellas", datos: {
+    intro: "Atrapa cada estrella, Mey.",
+    mensajes: ["Una para tu risa.", "Una para tu paciencia.", "Una para tus ideas.", "Una para tu forma de querer.", "Y una para que nunca te falte luz."],
+    final: "Las cinco son tuyas." } },
 
-  10: { titulo: "Memorama de recuerdos", tipo: "memorama", datos: {
+  10: { titulo: "Memorama de nosotras", tipo: "memorama", datos: {
     intro: "Encuentra las parejas. Cada una esconde algo que me recuerda a ti.",
     final: "Las encontraste todas. Todo esto me recuerda a ti.",
     pares: [
@@ -95,7 +98,10 @@ const CONTENIDO = {
       { simbolo: "Pulsera",  texto: "La pulsera: nuestra promesa de seguir cerca." }
     ] } },
 
-  11: { titulo: "Constelación",          tipo: "pendiente" },
+  11: { titulo: "Constelación", tipo: "constelacion", datos: {
+    intro: "Une las estrellas en orden, del 1 al 10.",
+    puntos: [[50,12],[60,38],[88,40],[66,58],[76,86],[50,70],[24,86],[34,58],[12,40],[40,38]],
+    final: "Es tu estrella, Mey. La encontraste." } },
 
   12: { titulo: "Certificado oficial", tipo: "ficha", datos: {
     lineas: [
@@ -106,14 +112,27 @@ const CONTENIDO = {
     ],
     pie: "Firmado y sellado con mucho cariño." } },
 
-  13: { titulo: "Cielo de deseos",       tipo: "pendiente" },
+  13: { titulo: "Cielo de deseos", tipo: "deseos", datos: {
+    intro: "Cada farolito lleva un deseo para ti.",
+    deseos: ["Que duermas tranquila.", "Que encuentres un libro que te encante.", "Que te salga bien eso que te preocupa.", "Que te rías hasta que te duela la panza.", "Que siempre sepas cuánto te quiero."] } },
 
   14: { titulo: "La foto juntas", tipo: "foto", datos: {
     src: "img/foto-juntas.jpg",
-    pie: "Escribe aquí lo que recuerdas de ese día." } },
+    pie: "Una de mis fotos favoritas." } },
 
-  15: { titulo: "Libro de páginas",      tipo: "pendiente" },
-  16: { titulo: "Mapa de la distancia",  tipo: "pendiente" },
+  15: { titulo: "Libro de páginas", tipo: "libro", datos: {
+    paginas: [
+      "Había una vez una chica que no sabía cuánto brillaba.",
+      "Algunos días el cielo se le nublaba y creía que su luz se había apagado.",
+      "Pero las estrellas no se apagan por estar detrás de las nubes.",
+      "Ella seguía ahí, haciendo más bonito todo lo que tocaba.",
+      "La chica se llama Mey. Y este libro todavía no termina."
+    ] } },
+
+  16: { titulo: "Mapa de la distancia", tipo: "distancia", datos: {
+    intro: "Aunque no podamos vernos seguido, hay cosas que sí llegan.",
+    boton: "Mandar un abrazo",
+    final: "Abrazo entregado. Puedes pedir otro cuando quieras." } },
 
   17: { titulo: "Galleta de la fortuna", tipo: "tarjetas", datos: {
     aleatorio: true,
@@ -128,8 +147,18 @@ const CONTENIDO = {
       "En el futuro hay un abrazo esperándote."
     ] } },
 
-  18: { titulo: "Sopa de letras",        tipo: "pendiente" },
-  19: { titulo: "Cofre con candados",    tipo: "pendiente" },
+  18: { titulo: "Sopa de letras", tipo: "sopa", datos: {
+    intro: "Toca la primera y la última letra de cada palabra.",
+    palabras: ["MEY", "LUNA", "ESTRELLA", "PEONIA", "LLUVIA", "LIBRO"],
+    final: "Encontraste todo lo que me recuerda a ti." } },
+
+  19: { titulo: "Cofre con candados", tipo: "cofre", datos: {
+    candados: [
+      { texto: "¿Qué flor eres para mí?", opciones: ["Girasol", "Peonía", "Margarita"], correcta: 1 },
+      { texto: "¿Qué dos figuras tiene nuestra pulsera?", opciones: ["Luna y estrella", "Sol y nube", "Corazón y llave"], correcta: 0 },
+      { texto: "¿Cuánto te quiero?", opciones: ["Poquito", "Más o menos", "Muchísimo"], correcta: 2 }
+    ],
+    final: "Adentro hay un vale que no caduca: cuando necesites que te escuche, aquí estoy." } },
 
   20: { titulo: "Tu año según yo", tipo: "diapositivas", datos: {
     laminas: [
@@ -141,12 +170,29 @@ const CONTENIDO = {
       { grande: "2027",        texto: "Lo que viene: más mensajes, más risas y un año entero para seguir brillando." }
     ] } },
 
-  21: { titulo: "Árbol de Navidad",      tipo: "pendiente" },
-  22: { titulo: "Historia interactiva",  tipo: "pendiente" },
-  23: { titulo: "Vístete para Navidad",  tipo: "pendiente" },
+  21: { titulo: "Árbol de Navidad", tipo: "arbol", datos: {
+    intro: "Decora el árbol. Cada esfera dice algo de ti.",
+    mensajes: ["Eres divertida.", "Eres valiente.", "Eres creativa.", "Eres tierna.", "Eres inteligente.", "Eres única.", "Eres importante para mí.", "Eres luz."],
+    final: "¡Árbol encendido!" } },
+
+  22: { titulo: "Historia interactiva", tipo: "historia", datos: {
+    escenas: {
+      inicio:  { texto: "Es Nochebuena y la estrella de la punta del árbol desapareció. ¿Dónde buscas, Mey?", opciones: [ { texto: "En el jardín nevado", va: "jardin" }, { texto: "En la biblioteca", va: "libros" } ] },
+      jardin:  { texto: "Entre la nieve hay una peonía abierta. Brilla un poquito.", opciones: [ { texto: "Mirar dentro de la flor", va: "final" }, { texto: "Volver adentro", va: "libros" } ] },
+      libros:  { texto: "Un libro se abre solo. Dice: la luz no se busca lejos.", opciones: [ { texto: "Mirarte en la ventana", va: "final" }, { texto: "Salir al jardín", va: "jardin" } ] },
+      final:   { texto: "Ahí estaba la estrella: reflejada en ti. Nunca se había perdido.\n\nFin." }
+    } } },
+
+  23: { titulo: "Vístete para Navidad", tipo: "vestir", datos: {
+    intro: "Arma tu look navideño.",
+    final: "Preciosa. Como siempre." } },
 
   24: { titulo: "La carta larga", tipo: "carta", datos: {
-    texto: "[Nombre],\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por [algo concreto que hizo por ti]. Gracias por [un recuerdo que te marcó]. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella de nuestra pulsera son mi recordatorio favorito: aunque estén lejos en el cielo, forman la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\n[Tu nombre]" } },
+    texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella de nuestra pulsera son mi recordatorio favorito: aunque estén lejos en el cielo, forman la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\nZaira" } },
 
-  25: { titulo: "El gran final",         tipo: "pendiente" }
+  25: { titulo: "El gran final", tipo: "final", datos: {
+    intro: "Llegaste, Mey.",
+    boton: "Abrir mi último regalo",
+    frases: ["Fueron veinticinco días.", "Y en todos pensé en ti.", "Gracias por ser mi persona.", "Feliz Navidad, Mey.\nTe quiero mucho. ♥"] } }
+
 };
