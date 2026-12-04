@@ -9,7 +9,9 @@ const CONTENIDO = {
   3:  { titulo: "Ruleta de vales",        tipo: "pendiente" },
   4:  { titulo: "Carta de personaje",     tipo: "pendiente" },
   5:  { titulo: "Lluvia rosa",            tipo: "pendiente" },
-  6:  { titulo: "Rasca y descubre",       tipo: "pendiente" },
+  6:  { titulo: "Rasca y descubre", tipo: "rasca", datos: {
+      pista: "Rasca aquí",
+      texto: "Escribe aquí tu mensaje secreto." } },
   7:  { titulo: "Frasco de papelitos",    tipo: "pendiente" },
   8:  { titulo: "Ábrelo cuando...",       tipo: "pendiente" },
   9:  { titulo: "Atrapa estrellas",       tipo: "pendiente" },

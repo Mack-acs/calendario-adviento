@@ -148,6 +148,31 @@ header p { margin: 0; opacity: 0.8; }
   line-height: 1.7;
   margin: 0;
 }
+.rasca {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(244, 182, 200, 0.12);
+}
+
+.rasca-mensaje { margin: 0; text-align: center; line-height: 1.6; font-size: 1.1rem; }
+
+.rasca-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.8s;
+}
+
+.rasca-capa.revelada { opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .casilla.lista, .modal-caja { animation: none; }
