@@ -30,19 +30,19 @@ const CONTENIDO = {
         { texto: "Un atardecer de otoño", da: "peonia" } ] }
     ],
     resultados: {
-      peonia:  { titulo: "Eres una peonía", texto: "Elegante, con presencia, de las que llenan todo de color." },
-      tulipan: { titulo: "Eres un tulipán", texto: "Alegre, divertida, de las que contagian buen humor." },
-      nenufar: { titulo: "Eres un nenúfar", texto: "Tranquila, profunda, de las que flotan sin perder su belleza." }
+      peonia:  { titulo: "Eres una peonía", texto: "Elegante y con presencia, de las que llegan y llenan todo de color. No necesitas hacer ruido para que se note que estás." },
+      tulipan: { titulo: "Eres un tulipán", texto: "Alegre y luminosa, de las que florecen incluso después del frío y le contagian el buen humor a todos los que las rodean." },
+      nenufar: { titulo: "Eres un nenúfar", texto: "Tranquila y profunda. El agua se mueve y tú sigues flotando, hermosa, sin perder tu calma." }
     } } },
 
   4: { titulo: "Carta de personaje", tipo: "holo", datos: {
     nombre: "Mey", vida: "PV ∞",
     rasgos: [
-      ["Elemento", "Brillo"],
-      ["Arma", "Sarcasmo afilado"],
-      ["Talento", "Hacer reír en el peor momento"],
+      ["Elemento", "Luz de luna"],
+      ["Arma", "Una sonrisa que desarma"],
+      ["Talento", "Hacer sentir en casa a quien la rodea"],
       ["Constelación", "La Luna y la Estrella"],
-      ["Habilidad", "Abrazo a distancia"]
+      ["Habilidad", "Un abrazo que cruza cualquier distancia"]
     ],
     pie: "★★★★★ Edición única" } },
 
@@ -61,7 +61,7 @@ const CONTENIDO = {
 
   6: { titulo: "Rasca y descubre", tipo: "rasca", datos: {
     pista: "Rasca aquí",
-    texto: "Eres de mis cosas favoritas en el mundo." } },
+    texto: "Hay personas que son como la primera nevada: llegan sin avisar y hacen que todo se vea más bonito. Tú eres esa persona para mí." } },
 
   7: { titulo: "Frasco de papelitos", tipo: "frasco", datos: {
     etiqueta: "10 razones por las que te amo",
@@ -215,6 +215,14 @@ const CONTENIDO = {
   25: { titulo: "El gran final", tipo: "final", datos: {
     intro: "Llegaste, Mey.",
     boton: "Abrir mi último regalo",
-    frases: ["Fueron veinticinco días.", "Y en todos pensé en ti.", "Gracias por ser mi persona.", "Feliz Navidad, Mey.\nTe quiero mucho. ♥"] } }
+    frases: [
+      "Fueron veinticinco días.",
+      "Y en todos pensé en ti.",
+      "Cada uno fue una estrella\npara que nunca te falte luz.",
+      "Gracias por ser mi persona.",
+      "Feliz Navidad, Mey.\nTe quiero mucho. ♥"
+    ],
+    carta: "Mey:\n\nLlegaste hasta aquí, hasta el último regalo, y eso ya me hace feliz.\n\nNo tenemos muchos recuerdos juntas. Casi no podemos vernos, y aun así te volviste una de las personas más importantes de mi año. A veces pienso que eso lo hace todavía más especial: lo nuestro no necesitó mil planes para ser real.\n\nHice cada una de estas casillas pensando en ti: en tu risa, en tus flores, en la lluvia que tanto te gusta y en la luna y la estrella que nos recuerdan que, aunque estemos lejos, miramos el mismo cielo.\n\nGracias por quedarte. Gracias por ser tan tú.\n\nQue el año que viene te abrace tan bonito como tú abrazas a los demás, y que nunca se te acabe la luz.",
+    firma: "Con todo mi cariño,\nZaira ♥" } }
 
 };

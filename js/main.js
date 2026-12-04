@@ -2,6 +2,8 @@
 const ANIO = 2026;
 const CLAVE_GUARDADO = "adviento-abiertas";
 const ETIQUETA_FINAL = "Hecho por Zaira ♥";
+// Para probar días futuros: index.html?prueba=mey-prueba&dia=10 (sin esta clave, el calendario usa solo la fecha real)
+const CLAVE_PRUEBA = "mey-prueba";
 const params = new URLSearchParams(location.search);
 
 // Orden en que aparecen las casillas (desordenadas a propósito) y su forma
@@ -10,8 +12,8 @@ const FORMAS = { 1: "ancha", 9: "ancha", 13: "alta", 22: "alta", 25: "grande" };
 
 // ---------- Qué día es "hoy" para el calendario ----------
 function diaActual() {
-  // Modo prueba: index.html?dia=10 simula que hoy es 10 de diciembre
-  const forzado = parseInt(params.get("dia"), 10);
+  // Modo prueba: solo funciona si la URL trae la clave secreta
+  const forzado = params.get("prueba") === CLAVE_PRUEBA ? parseInt(params.get("dia"), 10) : NaN;
   if (!isNaN(forzado)) return forzado;
 
   const hoy = new Date();
@@ -112,6 +114,11 @@ let abriendo = false;
 
 function abrir(n, boton) {
   if (n > diaActual() || abriendo) return;
+  // Los regalos que ya abrió se vuelven a abrir directo, sin rasgar el papel otra vez
+  if (leerAbiertas().includes(n)) {
+    mostrar(n);
+    return;
+  }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     mostrar(n);
     return;

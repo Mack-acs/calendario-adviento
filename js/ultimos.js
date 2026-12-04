@@ -33,10 +33,10 @@ RENDERERS.estrellas = function (cont, datos) {
   const pintar = () => (marcador.textContent = "★ " + puntos + " / " + meta);
 
   function lanzar() {
-    const nube = Math.random() < 0.28;
+    const nube = Math.random() < 0.18;
     const b = crearBoton(nube ? "☁" : "★", nube ? "volador nube-gris" : "volador");
     b.setAttribute("aria-label", nube ? "Nube" : "Estrella");
-    b.style.cssText = `top:${azar(4, 80)}%;animation-duration:${Math.max(1.8, 3.3 - puntos * 0.1)}s;` +
+    b.style.cssText = `top:${azar(4, 80)}%;animation-duration:${Math.max(2.8, 4.8 - puntos * 0.12)}s;` +
       `animation-name:${Math.random() < 0.5 ? "cruzar-der" : "cruzar-izq"};--sube:${azar(-70, 70)}px`;
     b.addEventListener("animationend", () => b.remove());
     b.addEventListener("pointerdown", () => {
@@ -63,7 +63,7 @@ RENDERERS.estrellas = function (cont, datos) {
     empezar.remove();
     mostrarTexto(salida, "Atrapa las estrellas y esquiva las nubes.");
     lanzar();
-    reloj = setInterval(lanzar, 650);
+    reloj = setInterval(lanzar, 850);
   });
   pintar();
   cont.append(marcador, cielo, empezar, salida);
@@ -569,9 +569,11 @@ RENDERERS.nochebuena = function (cont, datos) {
   return () => clearInterval(reloj);
 };
 
-// ---------- 25. El gran final ----------
+// ---------- 25. El gran final: se encienden 24 estrellas, llegan las frases y después la carta ----------
 RENDERERS.final = function (cont, datos) {
   const despues = relojes();
+  let reloj = null;
+  let terminada = false;
   const escena = el("div", "cielo gran-final");
   escena.innerHTML = dibujo("0 0 300 300",
     estrellita(30, 40, 0.7) + estrellita(262, 30, 0.9) + estrellita(230, 96, 0.5) + estrellita(60, 110, 0.5) +
@@ -581,19 +583,65 @@ RENDERERS.final = function (cont, datos) {
   const frase = escena.querySelector(".frase");
   frase.textContent = datos.intro;
   const boton = crearBoton(datos.boton, "btn");
+  const carta = el("div", "carta-final oculto");
+  const texto = el("p", "carta");
+  const firma = el("p", "firma-final");
+  carta.append(texto, firma);
+  cont.append(escena, boton, carta);
+
+  function terminar() {
+    if (terminada) return;
+    terminada = true;
+    clearInterval(reloj);
+    texto.textContent = datos.carta;
+    mostrarTexto(firma, datos.firma);
+    const modal = cont.closest(".modal");
+    llover(modal, ["❀", "♥", "✦"], 70);
+    despues(() => llover(modal, ["❀", "♥", "✦"], 40), 3500);
+  }
+
+  function escribirCarta() {
+    carta.classList.remove("oculto");
+    carta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    let i = 0;
+    reloj = setInterval(() => {
+      i += 2;
+      texto.textContent = datos.carta.slice(0, i);
+      if (i >= datos.carta.length) terminar();
+    }, 38);
+    texto.addEventListener("click", terminar);
+  }
+
   boton.addEventListener("click", () => {
     boton.remove();
-    datos.frases.forEach((texto, i) => {
+    const modal = cont.closest(".modal");
+
+    // 1) Una estrellita por cada uno de los 24 días anteriores
+    for (let d = 1; d <= 24; d++) {
       despues(() => {
-        mostrarTexto(frase, texto);
-        const modal = cont.closest(".modal");
-        llover(modal, ["❀", "♥", "✦"], i === datos.frases.length - 1 ? 60 : 8);
-      }, i * 1500);
+        const s = el("span", "estrella-dia", "★");
+        s.style.cssText = `left:${6 + ((d * 37) % 86)}%;top:${4 + ((d * 53) % 50)}%`;
+        escena.appendChild(s);
+        frase.textContent = "Día " + d;
+      }, d * 170);
+    }
+
+    // 2) Las frases, una por una
+    const inicio = 24 * 170 + 700;
+    datos.frases.forEach((txt, i) => {
+      despues(() => {
+        mostrarTexto(frase, txt);
+        llover(modal, ["❀", "♥", "✦"], 8);
+      }, inicio + i * 2300);
     });
+
+    // 3) La carta
+    despues(escribirCarta, inicio + datos.frases.length * 2300);
   });
-  cont.append(escena, boton);
+
   return () => {
     despues.parar();
+    clearInterval(reloj);
     document.querySelectorAll(".modal .cae").forEach((x) => x.remove());
   };
 };
