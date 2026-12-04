@@ -83,15 +83,15 @@ function dibujar() {
     boton.className = "casilla";
     boton.dataset.dia = n;
     if (FORMAS[n]) boton.dataset.forma = FORMAS[n];
-    boton.setAttribute("aria-label", "Casilla del día " + n);
+    boton.setAttribute("aria-label", "Regalo del día " + n);
 
-    // Detrás de cada puertita de papel hay un dibujo
-    const nombres = Object.keys(ICONOS);
-    let frente = '<span class="adorno">✦</span><span class="num">' + n + "</span>";
     if (n === 25) {
-      frente = '<span class="sobre">El gran día</span><span class="num">25</span><span class="etiqueta">' + ETIQUETA_FINAL + "</span>";
+      boton.innerHTML = '<span class="sobre">El gran día</span>';
     }
-    boton.innerHTML = '<span class="dentro">' + ICONOS[nombres[n % nombres.length]] + '</span><span class="puerta">' + frente + "</span>";
+    boton.insertAdjacentHTML("beforeend", '<span class="num">' + n + '</span><span class="lazo"></span>');
+    if (n === 25) {
+      boton.insertAdjacentHTML("beforeend", '<span class="etiqueta">' + ETIQUETA_FINAL + "</span>");
+    }
 
     if (n > hoy) {
       boton.classList.add("bloqueada");
@@ -107,7 +107,7 @@ function dibujar() {
   });
 }
 
-// ---------- Abrir la puertita de papel ----------
+// ---------- Rasgar el papel para descubrir la casilla ----------
 let abriendo = false;
 
 function abrir(n, boton) {
@@ -117,14 +117,31 @@ function abrir(n, boton) {
     return;
   }
   abriendo = true;
-  // Si ya estaba abierta, se cierra un instante para volver a abrirla
-  boton.classList.remove("abierta", "lista");
-  void boton.offsetWidth;
-  setTimeout(() => boton.classList.add("abriendo"), 30);
+
+  // El papel toma el color y el dibujo de la casilla tocada
+  const estilo = getComputedStyle(boton);
+  const nombres = Object.keys(ICONOS);
+  const escena = document.createElement("div");
+  escena.className = "escena";
+  escena.innerHTML =
+    '<div class="sorpresa"><div class="premio">' + ICONOS[nombres[n % nombres.length]] +
+    "<p></p></div>" +
+    ["arriba", "abajo"].map((m) => '<div class="envoltura ' + m + '"><span>' + n + "</span></div>").join("") +
+    "</div>";
+  escena.querySelector("p").textContent = CONTENIDO[n].titulo;
+  escena.querySelectorAll(".envoltura").forEach((papel) => {
+    papel.style.backgroundColor = estilo.backgroundColor;
+    papel.style.backgroundImage = estilo.backgroundImage;
+    papel.style.backgroundSize = estilo.backgroundSize;
+  });
+  document.body.appendChild(escena);
+
+  setTimeout(() => escena.classList.add("rasgando"), 600);
   setTimeout(() => {
+    escena.remove();
     abriendo = false;
     mostrar(n);
-  }, 950);
+  }, 2300);
 }
 
 function mostrar(n) {

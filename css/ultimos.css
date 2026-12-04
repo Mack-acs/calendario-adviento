@@ -2,35 +2,19 @@
 @keyframes cayendo { to { transform: translateY(110vh) rotate(400deg); } }
 .btn.chico { padding: .35rem .8rem; font-size: .85rem; }
 
-/* ---------- Calendario: puertitas de papel ---------- */
-#calendario { padding: 12px; border-radius: 18px; background: #f7ecdc; box-shadow: 0 14px 34px rgba(0,0,0,.4), inset 0 0 40px rgba(150,100,60,.18); gap: 9px; max-width: calc(4 * var(--celda) + 3 * 9px + 24px); margin: 0 auto; }
-#calendario { grid-template-columns: repeat(4, min(20vw, 145px)); grid-auto-rows: min(20vw, 145px); }
-.casilla, .casilla:nth-child(n) { display: block; padding: 0; overflow: visible; border-radius: 5px; perspective: 700px; background: none; filter: none; opacity: 1; box-shadow: none; }
-.casilla::before, .casilla::after, .casilla .lazo { content: none; display: none; }
-.dentro { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 5px; background: radial-gradient(circle, #fff8d8, #f3c0d2); box-shadow: inset 0 3px 10px rgba(90,26,56,.45); }
-.dentro svg { width: 52%; height: 52%; }
-.puerta { --papel: #e98aac; --tinta-puerta: #fff; position: absolute; inset: 0; display: grid; place-items: center; align-content: center; border-radius: 5px; transform-origin: left center; transition: transform .8s cubic-bezier(.4, .1, .3, 1); background: var(--papel); color: var(--tinta-puerta); box-shadow: 1px 2px 4px rgba(90,40,30,.35); }
-.puerta::before { content: ""; position: absolute; inset: 5px; border: 2px dashed currentColor; border-radius: 3px; opacity: .55; }
-.puerta::after { content: ""; position: absolute; right: 9px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .8; }
-.casilla:nth-child(5n+2) .puerta { --papel: #fbd3df; --tinta-puerta: #a8305c; }
-.casilla:nth-child(5n+3) .puerta { --papel: #a8305c; --tinta-puerta: #fff0d2; }
-.casilla:nth-child(5n+4) .puerta { --papel: #8fae8b; --tinta-puerta: #fffaf0; }
-.casilla:nth-child(5n) .puerta { --papel: #f2d6a0; --tinta-puerta: #7a3f2a; }
-.puerta .num { padding: 0; background: none; box-shadow: none; color: inherit; font: 600 clamp(1.5rem, 7vw, 2.4rem) var(--fuente-titulo); }
-.puerta .adorno { font-size: .9rem; opacity: .8; }
-.casilla[data-dia="25"] { --cinta-v: none; background: none; padding: 0; }
-.casilla[data-dia="25"] .puerta { --papel: linear-gradient(145deg, #fbe6b8, #d9b072); --tinta-puerta: #6b3a1a; }
-.casilla[data-dia="25"] .puerta .num { font-size: 3.6rem; line-height: 1; }
-.casilla[data-dia="25"] .sobre { font: 600 1rem var(--fuente-titulo); }
-.casilla .etiqueta { right: .3rem; bottom: .4rem; font-size: .75rem; }
-.casilla.bloqueada .puerta { filter: saturate(.6) brightness(.86); }
-.casilla.lista .puerta { animation: asomarse 2.2s ease-in-out infinite; }
-.casilla.lista .dentro { box-shadow: 0 0 20px 5px #ffd36e; }
-@keyframes asomarse { 0%, 60%, 100% { transform: rotateY(0); } 75% { transform: rotateY(-24deg); } }
-.casilla.abierta .puerta { transform: rotateY(-112deg); }
-.casilla.abierta .puerta > * { visibility: hidden; }
-.casilla.abriendo { z-index: 4; }
-.casilla.abriendo .puerta { animation: none; transform: rotateY(-135deg); }
+/* ---------- Rasgar el papel ---------- */
+.sorpresa { position: relative; width: min(78vw, 300px); aspect-ratio: 1; animation: rebote .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+.premio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; padding: 1rem; border-radius: 14px; background: radial-gradient(circle, #fffdf4, #fbd3e1); box-shadow: 0 0 40px rgba(255,227,160,.6); text-align: center; }
+.premio svg { width: 45%; height: 45%; scale: .5; transition: scale .6s .35s cubic-bezier(.3, 1.8, .5, 1); }
+.premio p { margin: 0; font: italic 600 1.5rem/1.2 var(--fuente-titulo); color: var(--rosa-5); }
+.rasgando .premio svg { scale: 1; }
+.envoltura { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 14px; transition: transform 1s cubic-bezier(.5, 0, .7, .6), opacity .4s .65s; }
+.envoltura span { padding: 0 1.4rem; border-radius: 999px; background: #fff8f4; color: var(--rosa-5); font: 600 3.4rem/1.35 var(--fuente-titulo); box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+/* Las dos mitades comparten el mismo borde dentado */
+.envoltura.arriba { clip-path: polygon(0 0, 100% 0, 100% 42%, 91% 47%, 83% 41%, 74% 50%, 66% 45%, 57% 55%, 49% 48%, 40% 57%, 31% 51%, 23% 60%, 14% 54%, 7% 62%, 0 57%); transform-origin: left top; }
+.envoltura.abajo { clip-path: polygon(100% 100%, 0 100%, 0 57%, 7% 62%, 14% 54%, 23% 60%, 31% 51%, 40% 57%, 49% 48%, 57% 55%, 66% 45%, 74% 50%, 83% 41%, 91% 47%, 100% 42%); transform-origin: right bottom; }
+.rasgando .envoltura.arriba { transform: translate(-12%, -75%) rotate(-22deg); opacity: 0; }
+.rasgando .envoltura.abajo { transform: translate(14%, 75%) rotate(20deg); opacity: 0; }
 
 /* 12. Certificado */
 .diploma { position: relative; margin-bottom: 1rem; padding: 1.4rem 1rem 1rem; text-align: center; background: radial-gradient(circle, #fffdf5, #fbeecb); border: 3px solid #c99a3a; outline: 6px double #c99a3a; outline-offset: -14px; }
@@ -167,4 +151,4 @@
 .cielo.gran-final { height: auto; aspect-ratio: 1; background: linear-gradient(#150c33, #4a2466 55%, #d4688f); box-shadow: inset 0 0 0 4px var(--oro); }
 .frase { position: absolute; left: 1rem; right: 1rem; top: 18%; margin: 0; white-space: pre-wrap; text-align: center; font: 700 2.1rem/1.25 var(--fuente-carta); color: #fff; text-shadow: 0 0 14px #ff8fb8; }
 
-@media (prefers-reduced-motion: reduce) { .casilla.lista .puerta, .resumen::before, .resumen::after, .farol-nuevo { animation: none; } .cae { display: none; } }
+@media (prefers-reduced-motion: reduce) { .resumen::before, .resumen::after, .farol-nuevo { animation: none; } .cae { display: none; } }
