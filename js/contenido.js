@@ -128,7 +128,7 @@ const CONTENIDO = {
     final: "Esa estrella eres tú, Mey. Y mi cielo es más bonito desde que estás en él." } },
 
   12: { titulo: "Certificado oficial", tipo: "certificado", datos: {
-    titulo: "A la mejor amiga del mundo",
+    titulo: "A la niña más preciosa del mundo",
     nombre: "Mey",
     texto: "Por ser como eres, por quedarte y por hacer más bonitos los días. Válido de por vida y a cualquier distancia.",
     firma: "Zaira",
