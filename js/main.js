@@ -1,7 +1,7 @@
 // ---------- Configuración ----------
 const ANIO = 2026;
 const CLAVE_GUARDADO = "adviento-abiertas";
-const ETIQUETA_FINAL = "Hecho por Zaira ♥";
+const ETIQUETA_FINAL = "";
 // Para probar días futuros: index.html?prueba=mey-prueba&dia=10 (sin esta clave, el calendario usa solo la fecha real)
 const CLAVE_PRUEBA = "mey-prueba";
 const params = new URLSearchParams(location.search);
@@ -92,7 +92,7 @@ function dibujar() {
     }
     boton.insertAdjacentHTML("beforeend", '<span class="num">' + n + '</span><span class="lazo"></span>');
     if (n === 25) {
-      boton.insertAdjacentHTML("beforeend", '<span class="etiqueta">' + ETIQUETA_FINAL + "</span>");
+      if (ETIQUETA_FINAL) boton.insertAdjacentHTML("beforeend", '<span class="etiqueta">' + ETIQUETA_FINAL + "</span>");
     }
 
     if (n > hoy) {
