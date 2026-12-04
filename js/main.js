@@ -114,11 +114,6 @@ let abriendo = false;
 
 function abrir(n, boton) {
   if (n > diaActual() || abriendo) return;
-  // Los regalos que ya abrió se vuelven a abrir directo, sin rasgar el papel otra vez
-  if (leerAbiertas().includes(n)) {
-    mostrar(n);
-    return;
-  }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     mostrar(n);
     return;
