@@ -35,73 +35,94 @@ const CONTENIDO = {
       nenufar: { titulo: "Eres un nenúfar", texto: "Tranquila, profunda, de las que flotan sin perder su belleza." }
     } } },
 
-  4: { titulo: "Carta de personaje", tipo: "ficha", datos: {
-    lineas: [
-      "Nombre: Mey",
-      "Elemento: Brillo",
-      "Arma: sarcasmo afilado",
-      "Talento: hacer reír en el peor momento",
-      "Constelación: la Luna y la Estrella",
-      "Habilidad definitiva: abrazo a distancia"
+  4: { titulo: "Carta de personaje", tipo: "holo", datos: {
+    nombre: "Mey", vida: "PV ∞",
+    rasgos: [
+      ["Elemento", "Brillo"],
+      ["Arma", "Sarcasmo afilado"],
+      ["Talento", "Hacer reír en el peor momento"],
+      ["Constelación", "La Luna y la Estrella"],
+      ["Habilidad", "Abrazo a distancia"]
     ],
-    pie: "Rareza: 5 estrellas." } },
+    pie: "★★★★★ Edición única" } },
 
-  5: { titulo: "Lluvia rosa", tipo: "tarjetas", datos: {
-    intro: "Toca una gota.",
-    items: [
-      { etiqueta: "Gota 1", texto: "Admiro que sigas adelante aun en los días difíciles." },
-      { etiqueta: "Gota 2", texto: "Me haces reír como casi nadie." },
-      { etiqueta: "Gota 3", texto: "Haces que me sienta acompañada." },
-      { etiqueta: "Gota 4", texto: "Hay cosas que solo tú y yo entendemos." },
-      { etiqueta: "Gota 5", texto: "Me alegra poder ser yo contigo." }
-    ] } },
+  5: { titulo: "Lluvia rosa", tipo: "lluvia", datos: {
+    intro: "Atrapa las gotas que caen para que florezca la peonía.",
+    razones: [
+      "Admiro que sigas adelante aun en los días difíciles.",
+      "Me haces reír como casi nadie.",
+      "Haces que me sienta acompañada.",
+      "Hay cosas que solo tú y yo entendemos.",
+      "Contigo puedo ser yo.",
+      "Tienes una forma muy bonita de querer.",
+      "Haces más suaves los días pesados."
+    ],
+    final: "Mira: floreció. Así floreces tú, incluso después de la lluvia." } },
 
   6: { titulo: "Rasca y descubre", tipo: "rasca", datos: {
     pista: "Rasca aquí",
     texto: "Eres de mis cosas favoritas en el mundo." } },
 
-  7: { titulo: "Frasco de papelitos", tipo: "tarjetas", datos: {
-    aleatorio: true,
-    boton: "Sacar un papelito",
-    intro: "Hay seis papelitos en el frasco.",
-    items: [
-      "Me gusta mucho que existas.",
-      "Puedes contarme lo que sea.",
-      "Reto de hoy: di una cosa bonita de ti.",
-      "Contigo aprendí que la distancia no borra el cariño.",
-      "Hoy toma agüita y descansa un rato.",
-      "Abrazo apretado, de los que duran. Ya llegó."
-    ] } },
+  7: { titulo: "Frasco de papelitos", tipo: "frasco", datos: {
+    etiqueta: "10 razones por las que te amo",
+    razones: [
+      "Porque contigo puedo ser yo, sin fingir nada.",
+      "Porque tu risa me arregla el día.",
+      "Porque me escuchas, hasta cuando ni yo me entiendo.",
+      "Porque eres fuerte, aunque a veces no lo notes.",
+      "Porque tienes un corazón muy tierno.",
+      "Porque haces especial lo más sencillo.",
+      "Porque aun lejos, te siento cerca.",
+      "Porque tus ocurrencias son de mis cosas favoritas.",
+      "Porque me inspiras a ser mejor.",
+      "Porque eres tú, y no hay nadie igual."
+    ],
+    final: "El frasco quedó vacío, pero razones me sobran." } },
 
-  8: { titulo: "Ábrelo cuando...", tipo: "tarjetas", datos: {
-    intro: "Elige el sobre que necesites hoy.",
-    items: [
-      { etiqueta: "Cuando estés triste",       texto: "Está bien no estar bien. Esto va a pasar, y mientras tanto aquí estoy." },
-      { etiqueta: "Cuando no puedas dormir",   texto: "Respira despacio. Imagina lluvia suave. Lo de mañana puede esperar a mañana." },
-      { etiqueta: "Cuando necesites reír",     texto: "¿Qué le dice un árbol de Navidad a otro? Oye, se te fundió el foquito." }
+  8: { titulo: "Ábrelo cuando...", tipo: "sobres", datos: {
+    firma: "Con amor, Zaira ♥",
+    cartas: [
+      { titulo: "Cuando estés triste", texto: "Mey:\nNo tienes que sonreír a la fuerza. Llora si lo necesitas; las lágrimas no te quitan ni un poquito de brillo. Este día gris no es toda tu historia. Aquí estoy, y me quedo." },
+      { titulo: "Cuando tengas miedo", texto: "Mey:\nTener miedo no te hace débil. Respira y ve paso a pasito. Ya has pasado por cosas que parecían imposibles, y aquí sigues. No estás sola en esta." },
+      { titulo: "Cuando dudes de ti", texto: "Mey:\nOjalá pudieras verte como te veo yo: capaz, bonita por dentro y por fuera, y mucho más valiente de lo que crees. No le creas a esa vocecita." },
+      { titulo: "Cuando no puedas dormir", texto: "Mey:\nCierra los ojos e imagina lluvia suave en la ventana. Lo de mañana puede esperar a mañana. Ya hiciste suficiente por hoy. Descansa bonito." },
+      { titulo: "Cuando me extrañes", texto: "Mey:\nYo también te extraño. Mira la luna: es la misma para las dos. Mándame aunque sea un sticker; siempre me alegra saber de ti." },
+      { titulo: "Cuando todo salga bien", texto: "Mey:\n¡Celébralo en grande y sin culpa! Te lo mereces. Y luego cuéntame todo con detalles, porque tus alegrías también me hacen feliz." }
     ] } },
 
   9: { titulo: "Atrapa estrellas", tipo: "estrellas", datos: {
-    intro: "Atrapa cada estrella, Mey.",
-    mensajes: ["Una para tu risa.", "Una para tu paciencia.", "Una para tus ideas.", "Una para tu forma de querer.", "Y una para que nunca te falte luz."],
-    final: "Las cinco son tuyas." } },
+    intro: "Junta 15 estrellas. Cada vez van más rápido, y cuidado con las nubes.",
+    meta: 15,
+    mensajes: ["Una por tu risa.", "Otra por tu paciencia.", "Otra por tus ideas.", "Otra por tu forma de querer.", "Y la última para que nunca te falte luz."],
+    final: "¡Lo lograste! Juntaste un cielo entero, y aun así tú brillas más." } },
 
   10: { titulo: "Memorama de nosotras", tipo: "memorama", datos: {
-    intro: "Encuentra las parejas. Cada una esconde algo que me recuerda a ti.",
-    final: "Las encontraste todas. Todo esto me recuerda a ti.",
+    intro: "Encuentra las parejas.",
+    final: "Las encontraste todas. Qué bonito es tener tantas cosas que me llevan a ti.",
     pares: [
-      { simbolo: "Luna",     texto: "La luna de nuestra pulsera: aunque estemos lejos, es la misma luna para las dos." },
-      { simbolo: "Estrella", texto: "La estrella: brilla incluso en los días nublados, como tú." },
-      { simbolo: "Peonía",   texto: "La peonía: tu flor. Cada vez que veo una, pienso en ti." },
-      { simbolo: "Lluvia",   texto: "La lluvia: sé que te encanta, y ahora a mí también me recuerda a ti." },
-      { simbolo: "Libro",    texto: "Los libros: tus mundos favoritos para escaparte un rato." },
-      { simbolo: "Pulsera",  texto: "La pulsera: nuestra promesa de seguir cerca." }
+      { icono: "luna",     texto: "Aunque estemos lejos, miramos la misma luna." },
+      { icono: "estrella", texto: "Brillas incluso en tus días nublados." },
+      { icono: "peonia",   texto: "Tu flor: delicada y a la vez imposible de ignorar." },
+      { icono: "lluvia",   texto: "Desde que sé que te encanta, la lluvia me parece más bonita." },
+      { icono: "libro",    texto: "Entre todas las historias, me alegra estar en la tuya." },
+      { icono: "corazon",  texto: "Tienes un lugar en mi corazón que nadie más puede ocupar." }
     ] } },
 
   11: { titulo: "Constelación", tipo: "constelacion", datos: {
-    intro: "Une las estrellas en orden, del 1 al 10.",
-    puntos: [[50,12],[60,38],[88,40],[66,58],[76,86],[50,70],[24,86],[34,58],[12,40],[40,38]],
-    final: "Es tu estrella, Mey. La encontraste." } },
+    intro: "Sigue la estrella que parpadea.",
+    puntos: [[50,30],[64,16],[82,17],[91,34],[78,59],[50,86],[22,59],[9,34],[18,17],[36,16]],
+    versos: [
+      "Antes de ti, el cielo era solo cielo.",
+      "Luego llegó una estrella distinta.",
+      "No hacía ruido, pero lo iluminaba todo.",
+      "Brillaba incluso cuando ella no se daba cuenta.",
+      "Me acompañó en noches muy oscuras.",
+      "Y aunque a veces quede lejos,",
+      "nunca he dejado de encontrarla.",
+      "Porque basta con mirar arriba",
+      "para saber que sigue ahí."
+    ],
+    final: "Esa estrella eres tú, Mey. Y mi cielo es más bonito desde que estás en él." } },
 
   12: { titulo: "Certificado oficial", tipo: "ficha", datos: {
     lineas: [
@@ -155,7 +176,7 @@ const CONTENIDO = {
   19: { titulo: "Cofre con candados", tipo: "cofre", datos: {
     candados: [
       { texto: "¿Qué flor eres para mí?", opciones: ["Girasol", "Peonía", "Margarita"], correcta: 1 },
-      { texto: "¿Qué dos figuras tiene nuestra pulsera?", opciones: ["Luna y estrella", "Sol y nube", "Corazón y llave"], correcta: 0 },
+      { texto: "¿Qué había desaparecido en tu misión?", opciones: ["La luna", "La estrella", "La llave"], correcta: 1 },
       { texto: "¿Cuánto te quiero?", opciones: ["Poquito", "Más o menos", "Muchísimo"], correcta: 2 }
     ],
     final: "Adentro hay un vale que no caduca: cuando necesites que te escuche, aquí estoy." } },
@@ -188,7 +209,7 @@ const CONTENIDO = {
     final: "Preciosa. Como siempre." } },
 
   24: { titulo: "La carta larga", tipo: "carta", datos: {
-    texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella de nuestra pulsera son mi recordatorio favorito: aunque estén lejos en el cielo, forman la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\nZaira" } },
+    texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella son mi recordatorio favorito: aunque estén lejos en el cielo, comparten la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Navidad.\n\nCon todo mi cariño,\nZaira" } },
 
   25: { titulo: "El gran final", tipo: "final", datos: {
     intro: "Llegaste, Mey.",
