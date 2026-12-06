@@ -22,6 +22,20 @@ function llover(donde, simbolos, cuantos) {
   }
 }
 
+// Atrapa el objeto más cercano al dedo o al mouse, aunque no se le atine exacto
+function tocarCerca(zona, selector, accion) {
+  zona.addEventListener("pointerdown", (e) => {
+    let mejor = null, distancia = 62;
+    zona.querySelectorAll(selector).forEach((x) => {
+      const r = x.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2);
+      if (d < distancia) { mejor = x; distancia = d; }
+    });
+    // Las estrellas tienen preferencia sobre las nubes cercanas
+    if (mejor) accion(mejor);
+  });
+}
+
 // ---------- 9. Atrapa estrellas: una frase por cada estrella ----------
 RENDERERS.estrellas = function (cont, datos) {
   const meta = datos.mensajes.length;
@@ -36,11 +50,11 @@ RENDERERS.estrellas = function (cont, datos) {
     const nube = Math.random() < 0.28;
     const b = crearBoton(nube ? "☁" : "★", nube ? "volador nube-gris" : "volador");
     b.setAttribute("aria-label", nube ? "Nube" : "Estrella");
-    b.style.cssText = `top:${azar(4, 80)}%;animation-duration:${Math.max(1.8, 3.3 - puntos * 0.1)}s;` +
+    b.style.cssText = `top:${azar(4, 80)}%;animation-duration:${Math.max(3.2, 4.8 - puntos * 0.11)}s;` +
       `animation-name:${Math.random() < 0.5 ? "cruzar-der" : "cruzar-izq"};--sube:${azar(-70, 70)}px`;
     b.addEventListener("animationend", () => b.remove());
-    b.addEventListener("pointerdown", () => {
-      if (puntos >= meta) return;
+    b.atrapar = () => {
+      if (puntos >= meta || !b.isConnected) return;
       b.remove();
       if (nube) {
         puntos = Math.max(0, puntos - 2);
@@ -55,15 +69,17 @@ RENDERERS.estrellas = function (cont, datos) {
         cielo.innerHTML = '<span class="gran-estrella">★</span>';
         salida.textContent += "\n\n" + datos.final;
       }
-    });
+    };
+    b.addEventListener("click", (e) => { if (e.detail === 0) b.atrapar(); }); // teclado
     cielo.appendChild(b);
   }
 
+  tocarCerca(cielo, ".volador", (b) => b.atrapar());
   empezar.addEventListener("click", () => {
     empezar.remove();
     mostrarTexto(salida, "Atrapa las estrellas y esquiva las nubes.");
     lanzar();
-    reloj = setInterval(lanzar, 650);
+    reloj = setInterval(lanzar, 800);
   });
   pintar();
   cont.append(marcador, cielo, empezar, salida);
@@ -569,31 +585,141 @@ RENDERERS.nochebuena = function (cont, datos) {
   return () => clearInterval(reloj);
 };
 
-// ---------- 25. El gran final ----------
+// ---------- 25. El mejor regalo: una pequeña película ----------
 RENDERERS.final = function (cont, datos) {
   const despues = relojes();
-  const escena = el("div", "cielo gran-final");
-  escena.innerHTML = dibujo("0 0 300 300",
-    estrellita(30, 40, 0.7) + estrellita(262, 30, 0.9) + estrellita(230, 96, 0.5) + estrellita(60, 110, 0.5) +
-    '<ellipse cx="150" cy="305" rx="210" ry="55" fill="#eef0fa"/>' +
-    '<path d="M225 262l32-96 32 96Z" fill="#3a7d5c"/>' + estrellita(257, 166, 1) + chica(20, 170, 1.15)) +
-    '<p class="frase"></p>';
-  const frase = escena.querySelector(".frase");
-  frase.textContent = datos.intro;
+  let cine = null, i = 0;
+
+  const inicio = el("div", "ultimo-regalo");
+  inicio.innerHTML = dibujo("0 0 120 120",
+    '<rect x="18" y="52" width="84" height="60" rx="8" fill="#e0527e"/><rect x="10" y="36" width="100" height="22" rx="7" fill="#f06c9b"/>' +
+    '<path d="M60 36V112" stroke="#f2d6a0" stroke-width="14"/><path d="M60 36C34 4 18 34 60 36C102 34 86 4 60 36Z" fill="#fff0c9" stroke="#d9b072" stroke-width="3"/>');
   const boton = crearBoton(datos.boton, "btn");
+  cont.append(inicio, boton);
+
+  function escena() {
+    despues.parar();
+    const d = datos.escenas[i];
+    const lienzo = cine.querySelector(".cine-centro");
+    lienzo.innerHTML = "";
+    cine.querySelectorAll(".cae").forEach((x) => x.remove());
+
+    if (d.tipo === "luces") {
+      const luces = el("div", "luces-dias");
+      for (let k = 1; k <= 24; k++) {
+        const l = el("span", "", String(k));
+        l.style.animationDelay = k * 0.11 + "s";
+        luces.appendChild(l);
+      }
+      lienzo.appendChild(luces);
+    }
+    if (d.tipo === "espejo") {
+      const m = el("div", "cine-mey");
+      m.innerHTML = DIBUJO_MEY;
+      lienzo.appendChild(m);
+    }
+    if (d.tipo === "foto") {
+      const f = el("figure", "cine-foto");
+      const img = el("img");
+      img.src = datos.foto;
+      img.alt = "Nuestra foto";
+      f.appendChild(img);
+      lienzo.appendChild(f);
+    }
+    lienzo.appendChild(el("p", d.tipo === "carta" ? "cine-carta" : "cine-texto" + (d.tipo === "espejo" ? " enorme" : ""), d.texto));
+    repetirAnimacion(lienzo, "entra");
+
+    const ultima = i === datos.escenas.length - 1;
+    cine.querySelector(".cine-sigue").textContent = ultima ? "Volver a verlo" : "Toca para continuar";
+    if (d.tipo === "espejo" || d.tipo === "foto") llover(cine, ["❀", "♥", "✦"], 40);
+    if (ultima) llover(cine, ["❀", "♥", "✦"], 70);
+    else despues(() => { i++; escena(); }, d.tipo === "luces" ? 5500 : 4200);
+  }
+
   boton.addEventListener("click", () => {
-    boton.remove();
-    datos.frases.forEach((texto, i) => {
-      despues(() => {
-        mostrarTexto(frase, texto);
-        const modal = cont.closest(".modal");
-        llover(modal, ["❀", "♥", "✦"], i === datos.frases.length - 1 ? 60 : 8);
-      }, i * 1500);
+    i = 0;
+    cine = el("div", "cine");
+    for (let k = 0; k < 60; k++) {
+      const s = el("span", "chispa");
+      s.style.cssText = `left:${azar(0, 100)}%;top:${azar(0, 100)}%;animation-delay:-${azar(0, 3)}s`;
+      cine.appendChild(s);
+    }
+    cine.append(el("div", "cine-centro"), el("p", "cine-sigue"));
+    const salir = crearBoton("×", "cine-salir");
+    salir.setAttribute("aria-label", "Cerrar");
+    salir.addEventListener("click", (e) => { e.stopPropagation(); despues.parar(); cine.remove(); });
+    cine.appendChild(salir);
+    cine.addEventListener("click", () => {
+      i = (i + 1) % datos.escenas.length;
+      escena();
     });
+    cont.closest(".modal").appendChild(cine);
+    escena();
   });
-  cont.append(escena, boton);
+
   return () => {
     despues.parar();
-    document.querySelectorAll(".modal .cae").forEach((x) => x.remove());
+    if (cine) cine.remove();
   };
+};
+
+// ---------- 3. ¿Qué flor eres? ----------
+const FLOR_QUIZ = {
+  peonia: marco('<g fill="#f48fb1"><circle cx="24" cy="11" r="10"/><circle cx="36" cy="20" r="10"/><circle cx="32" cy="35" r="10"/><circle cx="16" cy="35" r="10"/><circle cx="12" cy="20" r="10"/></g><circle cx="24" cy="24" r="12" fill="#fbc4d6"/><circle cx="24" cy="24" r="5" fill="#ffd36e"/>'),
+  tulipan: marco('<path d="M24 46V26" stroke="#5e9c77" stroke-width="4"/><path d="M23 44Q8 40 8 26q13 3 15 18ZM25 44q15-4 15-18-13 3-15 18Z" fill="#6fae86"/><path d="M11 6l7 8 6-12 6 12 7-8c4 18-3 26-13 26S7 24 11 6Z" fill="#ec5f86"/>'),
+  nenufar: marco('<ellipse cx="24" cy="37" rx="22" ry="8" fill="#6fae86"/><g fill="#e9d5f7" stroke="#b89ad8"><path d="M24 36C8 34 3 22 5 17c10 1 18 9 19 19ZM24 36c16-2 21-14 19-19-10 1-18 9-19 19Z"/><path d="M24 36C13 29 12 15 16 9c7 6 10 17 8 27ZM24 36c11-7 12-21 8-27-7 6-10 17-8 27Z"/><path d="M24 36c-8-9-7-23 0-31 7 8 8 22 0 31Z" fill="#fff"/></g><circle cx="24" cy="32" r="4" fill="#ffd36e"/>')
+};
+
+RENDERERS.quiz = function (cont, datos) {
+  const caja = el("div", "quiz");
+  cont.appendChild(caja);
+  let paso, puntos;
+
+  function empezar() { paso = 0; puntos = {}; pregunta(); }
+
+  function pregunta() {
+    const q = datos.preguntas[paso];
+    caja.innerHTML = "";
+    const avance = el("div", "avance");
+    datos.preguntas.forEach((_, k) => {
+      const f = el("span", k < paso ? "hecha" : k === paso ? "actual" : "");
+      f.innerHTML = FLOR_QUIZ.peonia;
+      avance.appendChild(f);
+    });
+    const opciones = el("div", "quiz-opciones");
+    q.opciones.forEach((op, k) => {
+      const b = crearBoton("");
+      b.append(el("span", "quiz-icono", op.icono), el("span", "", op.texto));
+      b.style.animationDelay = 0.15 + k * 0.12 + "s";
+      b.addEventListener("click", () => {
+        if (opciones.classList.contains("elegida")) return;
+        opciones.classList.add("elegida");
+        b.classList.add("si");
+        puntos[op.da] = (puntos[op.da] || 0) + 1;
+        setTimeout(() => {
+          paso++;
+          if (paso < datos.preguntas.length) pregunta();
+          else resultado();
+        }, 550);
+      });
+      opciones.appendChild(b);
+    });
+    caja.append(avance, el("p", "quiz-pregunta pop", q.texto), opciones);
+  }
+
+  function resultado() {
+    const ganadora = Object.keys(puntos).sort((a, b) => puntos[b] - puntos[a])[0];
+    const r = datos.resultados[ganadora];
+    caja.innerHTML = "";
+    const tarjeta = el("div", "quiz-resultado " + ganadora);
+    const flor = el("div", "quiz-flor");
+    flor.innerHTML = FLOR_QUIZ[ganadora];
+    tarjeta.append(flor, el("p", "resultado-titulo", r.titulo), el("p", "", r.texto));
+    const otra = crearBoton("Hacerlo otra vez", "btn");
+    otra.addEventListener("click", empezar);
+    caja.append(tarjeta, otra);
+    llover(cont.closest(".modal"), ["❀", "✿"], 28);
+  }
+
+  empezar();
 };

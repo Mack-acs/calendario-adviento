@@ -27,7 +27,7 @@
 .nube { position: absolute; left: 10%; right: 10%; top: -34px; height: 62px; border-radius: 50px; background: #e8e3f5; box-shadow: -40px 8px 0 -10px #e8e3f5, 40px 8px 0 -10px #e8e3f5; }
 .llovizna { position: absolute; top: 0; width: 2px; height: 14px; background: rgba(190,215,255,.55); animation: lloviendo linear infinite; }
 @keyframes lloviendo { from { translate: 0 20px; } to { translate: 0 300px; } }
-.gota { position: absolute; top: 20px; width: 42px; height: 42px; border: 0; border-radius: 0 50% 50% 50%; rotate: 45deg; background: linear-gradient(135deg, #e5f4ff, #6fb4f0); color: transparent; box-shadow: 0 0 14px #bfe0ff; cursor: pointer; opacity: 0; animation: gotear 3.3s linear infinite; }
+.gota { position: absolute; top: 20px; width: 54px; height: 54px; border: 0; border-radius: 0 50% 50% 50%; rotate: 45deg; background: linear-gradient(135deg, #e5f4ff, #6fb4f0); color: transparent; box-shadow: 0 0 14px #bfe0ff; cursor: pointer; opacity: 0; animation: gotear 4.8s linear infinite; }
 .gota::after { content: "♥"; position: absolute; inset: 0; display: grid; place-items: center; rotate: -45deg; color: #d4507f; }
 @keyframes gotear { 0% { translate: 0 0; opacity: 0; } 10%, 85% { opacity: 1; } 100% { translate: 0 220px; opacity: 0; } }
 .gota.pof { pointer-events: none; visibility: hidden; }
@@ -74,7 +74,7 @@
 /* 9. Cacería de estrellas */
 .marcador { margin: 0 0 .5rem; text-align: center; font-weight: 700; font-size: 1.2rem; color: var(--rosa-5); }
 .cielo.caceria { height: 300px; touch-action: manipulation; }
-.volador { position: absolute; left: 0; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #ffe59a; font-size: 2.3rem; text-shadow: 0 0 14px #ffd36e; cursor: pointer; animation: cruzar-der linear forwards; }
+.volador { position: absolute; left: 0; width: 60px; height: 60px; padding: 0; border: 0; background: none; color: #ffe59a; font-size: 3rem; text-shadow: 0 0 14px #ffd36e; cursor: pointer; animation: cruzar-der linear forwards; }
 .volador.nube-gris { color: #9b93b5; text-shadow: none; font-size: 2.8rem; }
 @keyframes cruzar-der { from { left: -50px; translate: 0 0; } 50% { translate: 0 var(--sube); } to { left: 100%; translate: 0 0; } }
 @keyframes cruzar-izq { from { left: 100%; translate: 0 0; } 50% { translate: 0 var(--sube); } to { left: -50px; translate: 0 0; } }

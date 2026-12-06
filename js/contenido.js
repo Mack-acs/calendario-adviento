@@ -38,11 +38,11 @@ const CONTENIDO = {
   4: { titulo: "Carta de personaje", tipo: "holo", datos: {
     nombre: "Mey", vida: "PV ∞",
     rasgos: [
-      ["Elemento", "Brillo"],
-      ["Arma", "Sarcasmo afilado"],
-      ["Talento", "Hacer reír en el peor momento"],
-      ["Constelación", "La Luna y la Estrella"],
-      ["Habilidad", "Abrazo a distancia"]
+      ["Elemento", "Luz"],
+      ["Don", "Hacer sentir acompañados a quienes quiere"],
+      ["Poder", "Una ternura que abraza"],
+      ["Fortaleza", "Volver a florecer"],
+      ["Magia", "Alegrar el día con su risa"]
     ],
     pie: "★★★★★ Edición única" } },
 
@@ -61,7 +61,7 @@ const CONTENIDO = {
 
   6: { titulo: "Rasca y descubre", tipo: "rasca", datos: {
     pista: "Rasca aquí",
-    texto: "Eres de mis cosas favoritas en el mundo." } },
+    texto: "Entre tantas personas en el mundo, qué suerte la mía haber coincidido contigo." } },
 
   7: { titulo: "Frasco de papelitos", tipo: "frasco", datos: {
     etiqueta: "10 razones por las que te amo",
@@ -212,9 +212,16 @@ const CONTENIDO = {
   24: { titulo: "Carta de Nochebuena", tipo: "nochebuena", datos: {
     texto: "Mey,\n\nLlegaste al día 24, y quiero que esta carta sea la más sincera de todas.\n\nLa distancia a veces pesa. Hay días en que quisiera estar ahí, tomando algo contigo o solo haciendo ruido en la misma habitación. Pero también aprendí que lo nuestro no se rompe por los kilómetros: se queda en lo que nos decimos, en lo que nos reímos y en lo que nos guardamos.\n\nGracias por escucharme. Gracias por quedarte. Y gracias por ser tú, con tu forma de vestirte bonito, de perderte en un libro y de hacerme reír cuando menos lo espero.\n\nLa luna y la estrella son mi recordatorio favorito: aunque estén lejos en el cielo, comparten la misma noche.\n\nNo dejes que nada apague tu brillo. Ni los días grises, ni los malos ratos, ni nadie que no sepa verlo.\n\nFeliz Nochebuena.\n\nCon todo mi cariño,\nZaira" } },
 
-  25: { titulo: "El gran final", tipo: "final", datos: {
-    intro: "Llegaste, Mey.",
+  25: { titulo: "El mejor regalo", tipo: "final", datos: {
     boton: "Abrir mi último regalo",
-    frases: ["Fueron veinticinco días.", "Y en todos pensé en ti.", "Gracias por ser mi persona.", "Feliz Navidad, Mey.\nTe quiero mucho. ♥"] } }
-
+    foto: "img/foto-juntas.jpg",
+    escenas: [
+      { tipo: "texto",  texto: "Mey,\nllegaste hasta el final." },
+      { tipo: "luces",  texto: "Veinticuatro días.\nVeinticuatro lucecitas encendidas pensando en ti." },
+      { tipo: "texto",  texto: "Pero faltaba el regalo más importante." },
+      { tipo: "espejo", texto: "Eres tú." },
+      { tipo: "texto",  texto: "Tu risa, tu ternura,\ntu forma de seguir adelante\naun cuando cuesta." },
+      { tipo: "foto",   texto: "Y el mío ha sido\ncoincidir contigo." },
+      { tipo: "carta",  texto: "Gracias por quedarte, por escucharme y por dejarme quererte como eres.\n\nNo importa la distancia ni lo que traiga el próximo año: aquí tienes un lugar que siempre va a ser tuyo.\n\nFeliz Navidad, Mey. Te quiero muchísimo.\n\nZaira ♥" }
+    ] } }
 };

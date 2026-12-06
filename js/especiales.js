@@ -77,8 +77,8 @@ RENDERERS.lluvia = function (cont, datos) {
   for (let i = 0; i < 3; i++) {
     const b = crearBoton("♥", "gota");
     b.setAttribute("aria-label", "Atrapar gota");
-    b.style.cssText = `left:${12 + i * 30}%;animation-delay:${i * 1.1}s`;
-    b.addEventListener("click", () => {
+    b.style.cssText = `left:${12 + i * 30}%;animation-delay:${i * 1.6}s`;
+    b.atrapar = () => {
       if (n >= datos.razones.length || b.classList.contains("pof")) return;
       b.classList.add("pof");
       mostrarTexto(salida, datos.razones[n]);
@@ -89,10 +89,12 @@ RENDERERS.lluvia = function (cont, datos) {
         cielo.classList.add("florecida");
         salida.textContent += "\n\n" + datos.final;
       }
-    });
+    };
+    b.addEventListener("click", (e) => { if (e.detail === 0) b.atrapar(); }); // teclado
     gotas.push(b);
     cielo.appendChild(b);
   }
+  tocarCerca(cielo, ".gota:not(.pof)", (b) => b.atrapar());
   cont.append(cielo, salida);
 };
 
